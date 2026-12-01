@@ -1,0 +1,92 @@
+en:
+  title: SuperIndex Tours — Book a trip
+  all_scenarios: All scenarios
+  toggle_theme: Toggle dark mode
+  hero:
+    eyebrow: SuperIndex · Field Dossier
+    title_line1: Four routes across Chile.
+    title_line2: One booking.
+    sub: No catalog, no inventory — just a destination, a price, and a real order. The boring baseline every other demo here contrasts with.
+  list:
+    per_person: " / person"
+    book: Book
+  contact:
+    title: Your details
+    hint: We just need a name and email to create your booking.
+    full_name: Full name
+    name_placeholder: Jane Traveler
+    email: Email address
+    email_placeholder: jane@example.com
+    creating: Creating your booking…
+    confirm: Confirm booking
+    back: Back to tours
+  done:
+    stamp: Booked
+    title: Trip confirmed!
+    sent: A confirmation email is on its way to %{email}.
+    again: Book another trip
+  errors:
+    name_email_required: Name and email are required.
+    failed: "Booking failed: %{status}"
+    generic: Something went wrong creating your booking.
+    unknown_tour: Unknown tour
+    unknown_booking: Unknown booking
+  items:
+    patagonia:
+      title: Patagonia Trek
+      desc: 5 days hiking through Torres del Paine.
+    atacama:
+      title: Atacama Stargazing
+      desc: 3 nights under the clearest skies on Earth.
+    chiloe:
+      title: Chiloé Islands
+      desc: Coastal villages, palafitos and seafood.
+    wine:
+      title: Colchagua Wine Tour
+      desc: A full day across three wineries.
+es:
+  title: SuperIndex Tours — Reserva un viaje
+  all_scenarios: Todos los escenarios
+  toggle_theme: Cambiar modo oscuro
+  hero:
+    eyebrow: SuperIndex · Dossier de campo
+    title_line1: Cuatro rutas por Chile.
+    title_line2: Una sola reserva.
+    sub: "Sin catálogo ni inventario: solo un destino, un precio y una orden real. La base simple con la que se contrasta cada otra demo."
+  list:
+    per_person: " / persona"
+    book: Reservar
+  contact:
+    title: Tus datos
+    hint: Solo necesitamos un nombre y un correo para crear tu reserva.
+    full_name: Nombre completo
+    name_placeholder: Juana Viajera
+    email: Correo electrónico
+    email_placeholder: juana@ejemplo.com
+    creating: Creando tu reserva…
+    confirm: Confirmar reserva
+    back: Volver a los tours
+  done:
+    stamp: Reservado
+    title: "¡Viaje confirmado!"
+    sent: Te enviaremos un correo de confirmación a %{email}.
+    again: Reservar otro viaje
+  errors:
+    name_email_required: El nombre y el correo son obligatorios.
+    failed: "La reserva falló: %{status}"
+    generic: Algo salió mal al crear tu reserva.
+    unknown_tour: Tour desconocido
+    unknown_booking: Reserva desconocida
+  items:
+    patagonia:
+      title: Trekking en la Patagonia
+      desc: 5 días de caminata por Torres del Paine.
+    atacama:
+      title: Astronomía en Atacama
+      desc: 3 noches bajo los cielos más limpios del planeta.
+    chiloe:
+      title: Islas de Chiloé
+      desc: Pueblos costeros, palafitos y mariscos.
+    wine:
+      title: Tour de vinos en Colchagua
+      desc: Un día completo recorriendo tres viñas.

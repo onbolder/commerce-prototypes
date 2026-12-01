@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= t('gas.title') %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<style>
+  :root{
+    --ink: #23242a;
+    --muted: #677287;
+    --line: #e7e9ee;
+    --paper: #f4f5f7;
+    --card: #ffffff;
+    --brand: #d81324;
+    --brand-dark: #a80e1b;
+    --promo: #0968e0;
+    --promo-dark: #074f9f;
+    --valve: #3fae56;
+    --radius: 18px;
+    --item-w: 250px;
+    --gap: 28px;
+    --slide-h: 530px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0;
+    padding:0;
+    min-height:100%;
+    background: var(--paper);
+    font-family: 'Manrope', system-ui, sans-serif;
+    color: var(--ink);
+  }
+
+  body{
+    display:flex;
+    justify-content:center;
+    padding: 56px 0 80px;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.03rem;
+  }
+
+  .page{
+    width:100%;
+    max-width: 760px;
+  }
+
+  /* ---------- Header ---------- */
+  .header {
+    padding: 0 40px;
+  }
+
+  .eyebrow{
+    display: none;
+    text-align:center;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    margin: 0 0 6px;
+  }
+
+  .headline{
+    text-align:center;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.05rem;
+    margin: 0 0 4px;
+  }
+
+  .subline{
+    text-align:center;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0 0 40px;
+  }
+
+  /* ---------- Carousel ---------- */
+  .carousel{
+    position: relative;
+    width: 100%;
+  }
+
+  .viewport{
+    overflow: hidden;
+    padding: 6px 0;
+  }
+
+  .track{
+    display:flex;
+    align-items: flex-end;
+    padding-left: calc(50% - (var(--item-w) / 2));
+    transform: translateX(0);
+    transition: transform .55s cubic-bezier(.22,.75,.28,1);
+  }
+
+  .slide{
+    flex: 0 0 var(--item-w);
+    width: var(--item-w);
+    height: var(--slide-h);
+    margin-right: var(--gap);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content: flex-end;
+    transform: scale(.72);
+    transform-origin: center bottom;
+    opacity: .38;
+    filter: saturate(.7);
+    transition: transform .55s cubic-bezier(.22,.75,.28,1), opacity .55s ease, filter .55s ease;
+    cursor: pointer;
+  }
+
+  .slide.is-neighbor{
+    transform: scale(.82);
+    opacity: .6;
+    filter: saturate(.85);
+  }
+
+  .slide.is-active{
+    transform: scale(1);
+    opacity: 1;
+    filter: saturate(1);
+    cursor: default;
+  }
+
+  .slide img{
+    width: 100%;
+    max-width: 190px;
+    max-height: 400px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 22px rgba(30,34,45,.16));
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* "Ultra" variants reuse the regular photos with a black-silhouette
+     filter instead of a separate product shot. */
+  .slide img.is-black{
+    filter: invert(1);
+  }
+
+  .slide-name{
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+    margin: 14px 0 4px;
+    transition: color .35s ease;
+  }
+
+  .slide.is-active .slide-name{
+    color: var(--ink);
+    font-size: 20px;
+  }
+
+  .slide-prices{
+    display:flex;
+    align-items:baseline;
+    justify-content:center;
+    gap: 10px;
+    margin: 0 0 14px;
+  }
+
+  .slide-price-normal{
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .slide-price-promo{
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--promo);
+  }
+
+  .slide-cta{
+    border:none;
+    background: var(--brand);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 11px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .15s ease, transform .1s ease, opacity .3s ease .05s;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .slide.is-active .slide-cta{
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .slide-cta:hover{ background: var(--brand-dark); }
+  .slide-cta:active{ transform: scale(.97); }
+
+  /* ---------- Arrows ---------- */
+  .arrow{
+    position: absolute;
+    top: 44%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 6px 16px rgba(30,34,45,.10);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    color: var(--ink);
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease, opacity .15s ease;
+  }
+
+  .arrow:hover{
+    transform: translateY(-50%) scale(1.06);
+    box-shadow: 0 8px 20px rgba(30,34,45,.16);
+    background: #fff;
+  }
+
+  .arrow:active{ transform: translateY(-50%) scale(.96); }
+
+  .arrow:disabled{
+    opacity: .35;
+    cursor: default;
+    box-shadow: none;
+  }
+
+  .arrow:disabled:hover{ transform: translateY(-50%); background: var(--card); }
+
+  .arrow.prev{ left: -6px; }
+  .arrow.next{ right: -6px; }
+
+  .arrow svg{ width: 18px; height: 18px; }
+
+  /* ---------- Dots ---------- */
+  .dots{
+    display:flex;
+    justify-content:center;
+    gap: 10px;
+    margin: 24px 0 6px;
+  }
+
+  .dot{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line);
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease, width .2s ease;
+  }
+
+  .dot.active{
+    background: var(--brand);
+    width: 22px;
+    border-radius: 5px;
+  }
+
+  .fine-print{
+    color: var(--brand);
+    font-weight: 600;
+  }
+
+  /* ---------- Overlay / modal steps ---------- */
+  .overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(20,22,28,.5);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 20px;
+    z-index: 10;
+    animation: fade .2s ease;
+  }
+
+  @keyframes fade{ from{ opacity:0; } to{ opacity:1; } }
+
+  .modal-card{
+    background: #fff;
+    border-radius: 20px;
+    max-width: 400px;
+    width: 100%;
+    padding: 30px 28px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ---------- Step slide transition ---------- */
+  .step-slide{ width: 100%; }
+
+  .slide-fwd-enter-active, .slide-fwd-leave-active,
+  .slide-back-enter-active, .slide-back-leave-active{
+    transition: transform .3s cubic-bezier(.22,.75,.28,1), opacity .3s ease;
+  }
+
+  .slide-fwd-enter-from{ transform: translateX(36px); opacity: 0; }
+  .slide-fwd-leave-to{ transform: translateX(-36px); opacity: 0; }
+  .slide-back-enter-from{ transform: translateX(-36px); opacity: 0; }
+  .slide-back-leave-to{ transform: translateX(36px); opacity: 0; }
+
+  .modal-close{
+    position:absolute;
+    top: 16px;
+    right: 16px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: var(--paper);
+    color: var(--muted);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+  }
+
+  .modal-close svg{ width:15px; height:15px; }
+
+  .modal-eyebrow{
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+
+  .modal-card h3{
+    margin: 0 0 18px;
+    font-size: 20px;
+    font-weight: 800;
+    padding-right: 20px;
+  }
+
+  .freq-options{
+    display:flex;
+    flex-direction:column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .freq-option{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    text-align:left;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color .15s ease, background .15s ease;
+  }
+
+  .freq-option:hover{ border-color: var(--brand); }
+  .freq-option:disabled{ opacity: .45; cursor: not-allowed; }
+  .freq-option:disabled:hover{ border-color: var(--line); }
+
+  .freq-option.is-selected{
+    border-color: var(--brand);
+    background: rgba(216,19,36,.04);
+  }
+
+  .freq-option .fo-title{
+    font-weight: 700;
+    font-size: 14.5px;
+    margin: 0 0 2px;
+  }
+
+  .freq-option .fo-sub{
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .freq-option .fo-arrow{
+    color: var(--muted);
+    flex-shrink:0;
+    margin-left: 12px;
+  }
+
+  .freq-option .fo-check{
+    color: var(--brand);
+    flex-shrink:0;
+    margin-left: 12px;
+  }
+
+  .qty-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom: 14px;
+  }
+
+  .qty-label{
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .qty-stepper{
+    display:flex;
+    align-items:center;
+    gap: 4px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 4px;
+  }
+
+  .qty-btn{
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: none;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition: background .15s ease, opacity .15s ease;
+  }
+
+  .qty-btn:hover{ background: var(--line); }
+  .qty-btn:disabled{ opacity: .4; cursor: not-allowed; }
+  .qty-btn:disabled:hover{ background: var(--paper); }
+
+  .qty-value{
+    width: 28px;
+    text-align:center;
+    font-weight: 800;
+    font-size: 15px;
+  }
+
+  .day-grid{
+    display:grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .day-cell{
+    aspect-ratio: 1;
+    border-radius: 8px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition: border-color .15s ease, background .15s ease, color .15s ease;
+  }
+
+  .day-cell:hover{ border-color: var(--brand); }
+
+  .day-cell.is-selected{
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .field{
+    margin-bottom: 14px;
+  }
+
+  .field label{
+    display:block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .field input, .field select{
+    width: 100%;
+    font-family: inherit;
+    font-size: 15px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    outline: none;
+    background: #fff;
+    color: var(--ink);
+    transition: border-color .15s ease;
+  }
+
+  .field input:focus, .field select:focus{ border-color: var(--promo); }
+
+  .field-error{
+    color: var(--brand);
+    font-size: 12.5px;
+    margin: 4px 0 0;
+  }
+
+  .modal-summary-line{
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    display:flex;
+    justify-content:space-between;
+    margin-bottom: 18px;
+  }
+
+  .modal-summary-line .sl-label{ color: var(--muted); }
+  .modal-summary-line .sl-value{ font-weight: 700; }
+
+  .sl-value-wrap{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+  }
+
+  .sl-savings{
+    background: #1f7a37;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .vol-callout{
+    background: #eaf2fe;
+    color: var(--promo-dark);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 14px;
+    transform-origin: center;
+  }
+
+  .vol-callout.is-active{
+    background: #e9f7ec;
+    color: #1f7a37;
+    animation: tier-glow 1.1s ease-out;
+  }
+
+  .vol-note{
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    margin: 0 0 10px;
+  }
+
+  /* ---------- Tier-reached animations ---------- */
+  .tier-pop-enter-active{
+    animation: tier-pop .45s cubic-bezier(.34,1.56,.64,1);
+  }
+
+  .tier-pop-leave-active{ transition: opacity .12s ease; }
+  .tier-pop-leave-to{ opacity: 0; }
+
+  .pop-enter-active{ animation: tier-pop .4s cubic-bezier(.34,1.56,.64,1); }
+  .pop-leave-active{ transition: opacity .12s ease, transform .12s ease; }
+  .pop-leave-to{ opacity: 0; transform: scale(.8); }
+
+  @keyframes tier-pop{
+    0%   { transform: scale(.82); opacity: 0; }
+    65%  { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes tier-glow{
+    0%   { box-shadow: 0 0 0 0 rgba(63,174,86,.5); }
+    100% { box-shadow: 0 0 0 16px rgba(63,174,86,0); }
+  }
+
+  .modal-actions{
+    display:flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .btn-primary, .btn-secondary{
+    border:none;
+    font-family:inherit;
+    font-weight:700;
+    font-size:14.5px;
+    padding: 13px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    flex: 1;
+  }
+
+  .btn-primary{ background: var(--ink); color: #fff; }
+  .btn-primary:disabled{ opacity: .55; cursor: not-allowed; }
+  .btn-secondary{ background: var(--paper); color: var(--ink); }
+
+  /* confirmation */
+  .confirm-badge{
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #e9f7ec;
+    color: var(--valve);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin: 0 auto 16px;
+  }
+
+  .confirm-badge svg{ width:28px; height:28px; }
+
+  .modal-card.is-confirm{ text-align:center; }
+
+  .modal-card.is-confirm h3{ padding-right:0; }
+
+  .modal-card p.confirm-copy{
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 560px){
+    :root{ --item-w: 220px; --gap: 16px;  }
+    .arrow{ width:38px; height:38px; }
+    .arrow.prev{ left: 2px; }
+    .arrow.next{ right: 2px; }
+  }
+
+  @media (max-height: 700px){
+    :root { --slide-h: 425px; }
+    .slide img { max-height: 300px }
+  }
+</style>
+</head>
+<body>
+
+<div id="app" class="page">
+
+  <div class="header">
+    <p class="eyebrow"><%= t('gas.eyebrow') %></p>
+    <h1 class="headline"><%= t('gas.headline') %></h1>
+    <p class="subline"><%= t('gas.subline') %><br /><span class="fine-print"><%= t('gas.fine_print') %></span></p>
+  </div>
+
+  <div class="carousel">
+    <div class="viewport">
+      <div class="track" :style="trackStyle">
+        <div
+          v-for="(item, i) in items"
+          :key="item.key"
+          :class="['slide', slideClass(i)]"
+          @click="goTo(i)"
+        >
+          <img :src="item.img" :alt="item.title" :class="{ 'is-black': item.black }">
+          <p class="slide-name">{{ item.title }}</p>
+          <p class="slide-prices">
+            <span class="slide-price-normal">{{ formatPrice(item.normal) }}</span>
+            <span class="slide-price-promo">{{ formatPrice(item.promo) }}</span>
+          </p>
+          <button class="slide-cta" @click.stop="startOrder(item)"><%= t('gas.order_now') %></button>
+        </div>
+      </div>
+    </div>
+
+    <button class="arrow prev" @click="prev" :disabled="index === 0" aria-label="<%= t('gas.prev') %>">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button class="arrow next" @click="next" :disabled="index === items.length - 1" aria-label="<%= t('gas.next_aria') %>">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
+
+  <div class="dots">
+    <span
+      v-for="(item, i) in items"
+      :key="'dot-' + i"
+      :class="['dot', { active: i === index }]"
+      @click="goTo(i)"
+    ></span>
+  </div>
+
+  <!-- One persistent overlay — content swapped by step so the backdrop
+       never unmounts/remounts between steps (no flash). -->
+  <div class="overlay" v-if="orderStep > 0" @click.self="closeOrder">
+    <div class="modal-card" :class="{ 'is-confirm': orderStep === 4 }">
+      <button class="modal-close" v-if="orderStep !== 4" @click="closeOrder" aria-label="<%= t('gas.close') %>">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <Transition :name="transitionName" mode="out-in">
+        <!-- Step 1: frequency + quantity/pricing -->
+        <div v-if="orderStep === 1" class="step-slide" key="step1">
+          <p class="modal-eyebrow">{{ orderItem.title }}</p>
+          <h3><%= t('gas.step1.title') %></h3>
+
+          <div class="freq-options">
+            <button
+              class="freq-option"
+              v-for="opt in availableFrequencies"
+              :key="opt.value"
+              :class="{ 'is-selected': opt.value === selectedFrequency.value }"
+              :disabled="opt.value !== 'once' && !orderItem.fee_ids[opt.value]"
+              @click="selectFrequency(opt)"
+            >
+              <span>
+                <p class="fo-title">{{ opt.label }}</p>
+                <p class="fo-sub">{{ opt.value !== 'once' && !orderItem.fee_ids[opt.value] ? t('step1.unavailable') : opt.sub }}</p>
+              </span>
+              <span class="fo-check" v-if="opt.value === selectedFrequency.value">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span class="fo-arrow" v-else>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </span>
+            </button>
+          </div>
+
+          <p class="vol-note" v-if="activeTier && selectedFrequency.value === 'once'">
+            <%= t('gas.step1.vol_note') %>
+          </p>
+
+          <template v-if="selectedFrequency.value === 'once'">
+            <div class="qty-row">
+              <span class="qty-label"><%= t('gas.step1.quantity') %></span>
+              <div class="qty-stepper">
+                <button class="qty-btn" @click="decUnits" :disabled="units <= 1" aria-label="<%= t('gas.step1.less') %>">−</button>
+                <span class="qty-value">{{ units }}</span>
+                <button class="qty-btn" @click="incUnits" :disabled="units >= 20" aria-label="<%= t('gas.step1.more') %>">+</button>
+              </div>
+            </div>
+
+            <Transition name="tier-pop" mode="out-in">
+              <p class="vol-callout" v-if="nextTier" :key="'next-' + nextTier.from" v-html="t('step1.add_more', { count: nextTier.from - units, pct: nextTier.value })"></p>
+              <p class="vol-callout is-active" v-else-if="activeTier" :key="'active-' + activeTier.from" v-html="t('step1.max_discount', { pct: activeTier.value })"></p>
+            </Transition>
+          </template>
+
+          <template v-else>
+            <p class="vol-callout is-active" v-if="subscriptionSavings > 0" v-html="t('step1.saves_per_delivery', { amount: formatPrice(subscriptionSavings) })"></p>
+          </template>
+
+          <div class="modal-summary-line" style="margin-bottom: 20px;">
+            <span class="sl-label"><%= t('gas.step1.total') %></span>
+            <span class="sl-value-wrap">
+              <Transition name="pop">
+                <span class="sl-savings" v-if="hasSavings" :key="'savings-' + selectedFrequency.value + '-' + (activeTier ? activeTier.from : 0)">{{ t('step1.saves', { amount: formatPrice(savingsAmount) }) }}</span>
+              </Transition>
+              <span class="sl-value">{{ formatPrice(total) }}</span>
+            </span>
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn-primary" style="width:100%;" @click="goStep(canChoosePaymentDay ? 2 : 3)"><%= t('gas.step1.next') %></button>
+          </div>
+        </div>
+
+        <!-- Step 2: payment day (only for non-weekly subscriptions) -->
+        <div v-else-if="orderStep === 2" class="step-slide" key="step2">
+          <p class="modal-eyebrow">{{ orderItem.title }}</p>
+          <h3><%= t('gas.step2.title') %></h3>
+          <p class="vol-note" style="margin-bottom:14px;"><%= t('gas.step2.note') %></p>
+
+          <div class="day-grid">
+            <button
+              class="day-cell"
+              v-for="d in 28"
+              :key="d"
+              :class="{ 'is-selected': d === paymentDay }"
+              @click="paymentDay = d"
+            >{{ d }}</button>
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn-secondary" @click="goStep(1)"><%= t('gas.step2.back') %></button>
+            <button class="btn-primary" @click="goStep(3)"><%= t('gas.step2.next') %></button>
+          </div>
+        </div>
+
+        <!-- Step 3: contact details -->
+        <div v-else-if="orderStep === 3" class="step-slide" key="step3">
+          <p class="modal-eyebrow">{{ orderItem.title }}</p>
+          <h3><%= t('gas.step3.title') %></h3>
+
+          <div class="modal-summary-line">
+            <span class="sl-label"><%= t('gas.step3.quantity') %></span>
+            <span class="sl-value">{{ units }}</span>
+          </div>
+          <div class="modal-summary-line">
+            <span class="sl-label"><%= t('gas.step3.frequency') %></span>
+            <span class="sl-value">{{ selectedFrequency.label }}</span>
+          </div>
+          <div class="modal-summary-line">
+            <span class="sl-label"><%= t('gas.step1.total') %></span>
+            <span class="sl-value-wrap">
+              <span class="sl-savings" v-if="hasSavings">{{ t('step1.saves', { amount: formatPrice(savingsAmount) }) }}</span>
+              <span class="sl-value">{{ formatPrice(total) }}</span>
+            </span>
+          </div>
+
+          <div class="field">
+            <label for="fname"><%= t('gas.step3.name') %></label>
+            <input id="fname" type="text" v-model.trim="contact.name" placeholder="<%= t('gas.step3.name_placeholder') %>">
+          </div>
+          <div class="field">
+            <label for="femail"><%= t('gas.step3.email') %></label>
+            <input id="femail" type="email" v-model.trim="contact.email" placeholder="<%= t('gas.step3.email_placeholder') %>">
+            <p class="field-error" v-if="formError">{{ formError }}</p>
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn-secondary" @click="goStep(canChoosePaymentDay ? 2 : 1)" :disabled="submitting"><%= t('gas.step3.back') %></button>
+            <button class="btn-primary" @click="submitContact" :disabled="submitting">
+              {{ submitting ? t('step3.creating') : t('step3.confirm') }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 4: payment confirmed (shown after Bolder checkout success) -->
+        <div v-else-if="orderStep === 4" class="step-slide" key="step4">
+          <div class="confirm-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <h3><%= t('gas.step4.title') %></h3>
+          <p class="confirm-copy">{{ t('step4.thanks', { name: contact.name.split(' ')[0], email: contact.email }) }}</p>
+          <div class="modal-summary-line">
+            <span class="sl-label"><%= t('gas.step4.product') %></span>
+            <span class="sl-value">{{ orderItem.title }} x{{ units }}</span>
+          </div>
+          <div class="modal-summary-line">
+            <span class="sl-label"><%= t('gas.step3.frequency') %></span>
+            <span class="sl-value">{{ selectedFrequency.label }}</span>
+          </div>
+          <div class="modal-summary-line">
+            <span class="sl-label"><%= t('gas.step4.total') %></span>
+            <span class="sl-value-wrap">
+              <span class="sl-savings" v-if="hasSavings">{{ t('step1.saves', { amount: formatPrice(savingsAmount) }) }}</span>
+              <span class="sl-value">{{ formatPrice(total) }}</span>
+            </span>
+          </div>
+          <div class="modal-summary-line">
+            <span class="sl-label"><%= t('gas.step4.first_delivery') %></span>
+            <span class="sl-value">{{ deliveryWindow }}</span>
+          </div>
+          <button class="btn-primary" style="width:100%; margin-top:6px;" @click="closeOrder"><%= t('gas.step4.done') %></button>
+        </div>
+      </Transition>
+    </div>
+  </div>
+
+</div>
+
+<%= erb :_lang_toggle, layout: false %>
+<script src="https://unpkg.com/bolder-checkout@0.1.0/dist/checkout.iife.js"></script>
+<script>
+const CYLINDERS = <%= cylinders.to_json %>;
+const VOLUME_TIERS = <%= volume_tiers.to_json %>;
+const I18N = <%= i18n_tree('gas').to_json %>;
+const NUMBER_LOCALE = '<%= number_locale %>';
+
+// t('a.b', { var }) -> string from the server-provided tree.
+const t = (path, vars = {}) => {
+  const s = path.split('.').reduce((n, k) => (n == null ? n : n[k]), I18N);
+  if (typeof s !== 'string') return path;
+  return s.replace(/%\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : ''));
+};
+const { createApp, ref, reactive, computed } = Vue;
+
+createApp({
+  setup(){
+    const items = CYLINDERS.map(c => ({
+      key: c.key,
+      title: c.title,
+      img: c.img,
+      normal: c.normal,
+      promo: c.promo || c.normal,
+      variant_id: c.variant_id,
+      fee_ids: c.fee_ids || {},
+      black: !!c.black
+    }));
+
+    const index = ref(0);
+
+    const trackStyle = computed(() => ({
+      transform: `translateX(calc(-${index.value} * (var(--item-w) + var(--gap))))`
+    }));
+
+    function slideClass(i){
+      const d = i - index.value;
+      if (d === 0) return 'is-active';
+      if (Math.abs(d) === 1) return 'is-neighbor';
+      return '';
+    }
+
+    function next(){ if (index.value < items.length - 1) index.value += 1; }
+    function prev(){ if (index.value > 0) index.value -= 1; }
+    function goTo(i){ index.value = i; }
+
+    // ---------- Order flow ----------
+    const orderStep = ref(0);  // 0 closed, 1 frequency+quantity, 2 payment day, 3 contact, 4 confirmed
+    const orderItem = ref(items[0]);
+    const direction = ref('forward');
+    const transitionName = computed(() => direction.value === 'forward' ? 'slide-fwd' : 'slide-back');
+
+    function goStep(n){
+      direction.value = n > orderStep.value ? 'forward' : 'backward';
+      orderStep.value = n;
+    }
+
+    const frequencies = ['once', 'weekly', 'monthly', 'bimonthly'].map(value => ({
+      value,
+      label: t(`freq.${value}.label`),
+      sub: t(`freq.${value}.sub`)
+    }));
+    const selectedFrequency = ref(frequencies[0]);
+    const availableFrequencies = computed(() =>
+      activeTier.value ? frequencies.filter(f => f.value === 'once') : frequencies
+    );
+
+    const units = ref(1);
+
+    // Volume discount only applies to one-time purchases — Bolder's
+    // pricing never combines it with a subscription fee on the same line
+    // item (see comment above GAS_VOLUME_TIERS in scenarios/gas.rb).
+    const activeTier = computed(() => {
+      let found = null;
+      for (const tier of VOLUME_TIERS) {
+        if (units.value >= tier.from) found = tier;
+      }
+      return found;
+    });
+    const nextTier = computed(() => VOLUME_TIERS.find(tier => tier.from > units.value) || null);
+
+    const unitPrice = computed(() => {
+      const base = orderItem.value.promo;
+      return activeTier.value ? Math.round(base * (1 - activeTier.value.value / 100)) : base;
+    });
+    const total = computed(() => unitPrice.value * units.value);
+    const savings = computed(() => (orderItem.value.promo - unitPrice.value) * units.value);
+
+    // Subscriptions never get the volume discount (see GAS_VOLUME_TIERS'
+    // comment in scenarios/gas.rb), but they still ride on the cylinder's
+    // own promo price vs its normal price — worth surfacing too.
+    const subscriptionSavings = computed(() =>
+      Math.max(orderItem.value.normal - orderItem.value.promo, 0) * units.value
+    );
+    const hasSavings = computed(() =>
+      selectedFrequency.value.value === 'once' ? !!activeTier.value : subscriptionSavings.value > 0
+    );
+    const savingsAmount = computed(() =>
+      selectedFrequency.value.value === 'once' ? savings.value : subscriptionSavings.value
+    );
+
+    function incUnits(){ if (units.value < 20) units.value += 1; }
+    function decUnits(){ if (units.value > 1) units.value -= 1; }
+
+    // Bolder only lets a buyer choose their renewal day for non-weekly
+    // subscriptions (see gas_allow_changing_day? in scenarios/gas.rb).
+    const canChoosePaymentDay = computed(() =>
+      selectedFrequency.value.value !== 'once' && selectedFrequency.value.value !== 'weekly'
+    );
+    const paymentDay = ref(Math.min(new Date().getDate(), 28));
+
+    const contact = reactive({ name: '', email: '' });
+    const formError = ref('');
+    const submitting = ref(false);
+
+    function startOrder(item){
+      orderItem.value = item;
+      selectedFrequency.value = frequencies[0];
+      units.value = 1;
+      contact.name = '';
+      contact.email = '';
+      formError.value = '';
+      goStep(1);
+    }
+
+    function selectFrequency(opt){
+      if (opt.value !== 'once' && (!orderItem.value.fee_ids[opt.value] || activeTier.value)) return;
+      selectedFrequency.value = opt;
+      if (opt.value !== 'once') units.value = 1;
+    }
+
+    async function submitContact(){
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email);
+      if (!contact.name){
+        formError.value = t('errors.name');
+        return;
+      }
+      if (!emailOk){
+        formError.value = t('errors.email');
+        return;
+      }
+      formError.value = '';
+      submitting.value = true;
+
+      try {
+        const res = await fetch('/checkout/gas/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            cylinder_key: orderItem.value.key,
+            frequency: selectedFrequency.value.value,
+            units: units.value,
+            payment_day: canChoosePaymentDay.value ? paymentDay.value : undefined,
+            contact: { name: contact.name, email: contact.email }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || t('errors.request', { status: res.status }));
+
+        const session = Bolder.checkout.open({
+          checkoutUrl: data.checkout_url,
+          pollUrl: `/checkout/gas/orders/${data.order_ref}/status`
+        });
+        session.on('success', () => { goStep(4); });
+      } catch(err) {
+        console.error(err);
+        formError.value = err.message || t('errors.generic');
+      } finally {
+        submitting.value = false;
+      }
+    }
+
+    function closeOrder(){
+      orderStep.value = 0;
+    }
+
+    function formatPrice(n){
+      return '$' + n.toLocaleString(NUMBER_LOCALE);
+    }
+
+    const deliveryWindow = (() => {
+      const opts = { day: 'numeric', month: 'long' };
+      const d1 = new Date(); d1.setDate(d1.getDate() + 1);
+      const d2 = new Date(); d2.setDate(d2.getDate() + 2);
+      return `${d1.toLocaleDateString(NUMBER_LOCALE, opts)} - ${d2.toLocaleDateString(NUMBER_LOCALE, opts)}`;
+    })();
+
+    return {
+      items, index, trackStyle, slideClass, next, prev, goTo,
+      orderStep, orderItem, transitionName, goStep,
+      frequencies, availableFrequencies, selectedFrequency,
+      units, total, unitPrice, savings, subscriptionSavings, hasSavings, savingsAmount,
+      activeTier, nextTier, incUnits, decUnits,
+      canChoosePaymentDay, paymentDay,
+      contact, formError, submitting,
+      startOrder, selectFrequency, submitContact, closeOrder,
+      formatPrice, deliveryWindow, t
+    };
+  }
+}).mount('#app');
+</script>
+
+</body>
+</html>

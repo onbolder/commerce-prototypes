@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= t('tours.title') %></title>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --bg: #f3ead9;
+    --card: #fbf6ec;
+    --ink: #211a10;
+    --ink-soft: #3a2f1d;
+    --muted: #7a6c54;
+    --faint: #ab9c80;
+    --line: #e2d6bc;
+    --line-strong: #cdbd97;
+    --rust: #9c4a2e;
+    --rust-soft: #f0ddd2;
+    --indigo: #2b3a5e;
+    --indigo-soft: #dde1ea;
+    --teal: #1f7a72;
+    --teal-soft: #dcebe8;
+    --wine: #7a2048;
+    --wine-soft: #ecdce2;
+    --ok: #3f7a4f;
+    --ok-soft: #e3eee5;
+    --error: #b3261e;
+    --error-bg: #fdecea;
+    --shadow-sm: 0 1px 2px rgba(33,26,16,0.06);
+    --shadow-lg: 0 14px 32px rgba(33,26,16,0.16);
+  }
+
+  html[data-theme="dark"] {
+    --bg: #161108;
+    --card: #1f1810;
+    --ink: #f2e9d8;
+    --ink-soft: #d9cdb2;
+    --muted: #a3936f;
+    --faint: #6b5d42;
+    --line: #2c2316;
+    --line-strong: #3c311f;
+    --rust: #d97a55;
+    --rust-soft: #2c1810;
+    --indigo: #7c8cba;
+    --indigo-soft: #1a2030;
+    --teal: #5cb8ae;
+    --teal-soft: #112520;
+    --wine: #c45c87;
+    --wine-soft: #271019;
+    --ok: #5fae74;
+    --ok-soft: #16241a;
+    --error: #f0867f;
+    --error-bg: #2a1513;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+    --shadow-lg: 0 14px 32px rgba(0,0,0,0.55);
+  }
+
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; transition: background-color .3s ease; }
+  body {
+    margin: 0;
+    font-family: 'Public Sans', sans-serif;
+    background: var(--bg);
+    background-image:
+      repeating-radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--line-strong) 55%, transparent) 0, color-mix(in srgb, var(--line-strong) 55%, transparent) 1px, transparent 1px, transparent 2.75rem),
+      repeating-radial-gradient(circle at 88% 86%, color-mix(in srgb, var(--line-strong) 45%, transparent) 0, color-mix(in srgb, var(--line-strong) 45%, transparent) 1px, transparent 1px, transparent 3.5rem);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.55;
+    transition: background-color .3s ease, color .3s ease;
+  }
+  button { font-family: inherit; color: inherit; }
+  svg { display: block; }
+
+  .container { max-width: 50rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* header */
+  header.site {
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(160%) blur(12px);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    position: sticky; top: 0; z-index: 50;
+    display: none;
+  }
+  .site-inner { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+  .logo { font-weight: 600; font-size: 0.9375rem; letter-spacing: -0.01em; display: flex; align-items: center; gap: 0.625rem; font-family: 'Fraunces', serif; }
+  .logo-mark {
+    width: 1.625rem; height: 1.625rem;
+    background: var(--ink); color: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8125rem; font-weight: 600;
+    border-radius: 0.4375rem; letter-spacing: 0;
+    font-family: 'Fraunces', serif;
+  }
+  .header-actions { display: flex; align-items: center; gap: 1.25rem; }
+  .back-link { font-size: 0.8125rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.375rem; }
+  .back-link:hover { color: var(--ink); }
+  .back-link svg { width: 0.8125rem; height: 0.8125rem; }
+  .theme-toggle {
+    width: 2.25rem; height: 2.25rem; border-radius: 0.5rem; border: 1px solid var(--line);
+    background: var(--card); display: flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: border-color .2s;
+  }
+  .theme-toggle:hover { border-color: var(--line-strong); }
+  .theme-toggle svg { width: 1rem; height: 1rem; }
+
+  /* hero */
+  .hero { padding: 2.75rem 0 2rem; text-align: center; }
+  .eyebrow { font-size: 0.75rem; color: var(--rust); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.875rem; font-weight: 700; font-family: 'Space Mono', monospace; }
+  .hero h1 { font-family: 'Fraunces', serif; font-optical-sizing: auto; font-size: clamp(1.875rem, 4.6vw, 2.75rem); line-height: 1.08; margin: 0; letter-spacing: -0.02em; font-weight: 600; }
+  .hero p { font-size: 0.9375rem; color: var(--muted); margin: 1rem auto 0; max-width: 28rem; font-weight: 400; }
+
+  .main { padding-bottom: 5rem; }
+
+  /* tour tickets */
+  .tours { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 36rem) { .tours { grid-template-columns: 1fr; } }
+
+  .ticket {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    padding: 1.375rem 1.25rem 1.25rem;
+    transition: transform .25s cubic-bezier(.2,.7,.3,1), border-color .2s, box-shadow .2s;
+  }
+  .ticket:hover { transform: translateY(-2px); border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+
+  .ticket-img { display: block; width: calc(100% + 2.5rem); margin: -1.375rem -1.25rem 0.875rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0.875rem 0.875rem 0 0; background: var(--line); }
+  .ticket-icon { width: 2.5rem; height: 2.5rem; border-radius: 0.625rem; display: flex; align-items: center; justify-content: center; margin-bottom: 0.875rem; }
+  .ticket-icon svg { width: 1.25rem; height: 1.25rem; }
+  .ticket--patagonia .ticket-icon { background: var(--rust-soft); color: var(--rust); }
+  .ticket--atacama .ticket-icon { background: var(--indigo-soft); color: var(--indigo); }
+  .ticket--chiloe .ticket-icon { background: var(--teal-soft); color: var(--teal); }
+  .ticket--wine .ticket-icon { background: var(--wine-soft); color: var(--wine); }
+
+  .ticket-coords { font-family: 'Space Mono', monospace; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.05em; color: var(--muted); }
+  .ticket-title { font-family: 'Fraunces', serif; font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.015em; margin: 0.375rem 0 0.5rem; }
+  .ticket-desc { font-size: 0.8125rem; color: var(--muted); margin: 0 0 1rem; line-height: 1.5; min-height: 2.4rem; }
+
+  .ticket-tear { position: relative; margin: 0 -1.25rem; border-top: 1px dashed var(--line-strong); }
+  .ticket-tear::before, .ticket-tear::after { content: ''; position: absolute; top: -0.5rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--bg); }
+  .ticket-tear::before { left: -0.5rem; }
+  .ticket-tear::after { right: -0.5rem; }
+
+  .ticket-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 0.9375rem; }
+  .ticket-price { font-family: 'Space Mono', monospace; font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; }
+  .ticket-price small { font-size: 0.6875rem; font-weight: 400; color: var(--muted); font-family: 'Public Sans', sans-serif; }
+  .ticket-btn {
+    display: inline-flex; align-items: center; gap: 0.375rem; cursor: pointer;
+    background: var(--ink); color: var(--bg); border: none; border-radius: 0.5rem;
+    padding: 0.5625rem 0.875rem; font-size: 0.8125rem; font-weight: 500;
+    transition: opacity .2s, transform .2s;
+  }
+  .ticket-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+  .ticket-btn svg { width: 0.8125rem; height: 0.8125rem; }
+
+  /* contact card */
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 1rem;
+    padding: 1.75rem 1.5rem; max-width: 26rem; margin: 0 auto;
+    box-shadow: var(--shadow-sm);
+  }
+  .card h2 { font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 0.25rem; }
+  .card .hint { color: var(--muted); font-size: 0.8125rem; margin: 0 0 1.25rem; }
+
+  .selected-tour {
+    display: flex; align-items: center; gap: 0.75rem;
+    background: var(--bg); border-radius: 0.75rem;
+    padding: 0.75rem 0.875rem; margin-bottom: 1.25rem;
+  }
+  .selected-tour-icon { width: 2rem; height: 2rem; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .selected-tour-icon svg { width: 1rem; height: 1rem; }
+  .selected-tour-body { flex: 1; min-width: 0; font-size: 0.875rem; font-weight: 500; }
+  .selected-tour-price { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.875rem; white-space: nowrap; }
+
+  .field { position: relative; margin-bottom: 1rem; }
+  .field-icon { position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%); color: var(--faint); width: 0.9375rem; height: 0.9375rem; }
+  .field label {
+    position: absolute; top: -0.5rem; left: 0.6875rem;
+    background: var(--card); padding: 0 0.4375rem;
+    font-size: 0.6875rem; color: var(--muted); font-weight: 400; z-index: 1;
+  }
+  .field input {
+    width: 100%; padding: 0.8125rem 0.875rem 0.8125rem 2.125rem;
+    border: 1px solid var(--line); border-radius: 0.625rem;
+    font-family: inherit; font-size: 0.875rem; color: var(--ink);
+    background: var(--card); transition: border-color .15s, box-shadow .15s; outline: none;
+  }
+  .field input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 7%, transparent); }
+  .field input::placeholder { color: var(--faint); }
+
+  .error-banner { background: var(--error-bg); color: var(--error); padding: 0.75rem 1rem; border-radius: 0.625rem; font-size: 0.8125rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .error-banner svg { width: 0.9375rem; height: 0.9375rem; flex-shrink: 0; }
+
+  .btn {
+    padding: 0.875rem 1.5rem; border-radius: 0.625rem; cursor: pointer;
+    font-size: 0.875rem; font-weight: 500; letter-spacing: -0.005em;
+    transition: opacity .2s, transform .2s, box-shadow .2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    border: 1px solid transparent; width: 100%;
+  }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn-primary:hover:not(:disabled) { opacity: 0.85; transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+  .btn-primary:disabled { background: var(--line-strong); color: var(--faint); cursor: not-allowed; }
+  .btn-ghost { background: transparent; color: var(--muted); }
+  .btn-ghost:hover { color: var(--ink); }
+
+  /* done — passport stamp */
+  .done-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 1rem;
+    padding: 2.75rem 1.5rem 2rem; text-align: center; max-width: 26rem; margin: 0 auto;
+    box-shadow: var(--shadow-sm);
+  }
+  @keyframes stamp-slam {
+    0% { opacity: 0; transform: scale(1.8) rotate(2deg); }
+    60% { opacity: 1; transform: scale(0.92) rotate(-7deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+  }
+  .stamp {
+    width: 5.5rem; height: 5.5rem; border-radius: 50%;
+    border: 2.5px solid var(--ok); color: var(--ok);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem; gap: 0.125rem;
+    box-shadow: 0 0 0 4px var(--ok-soft);
+    animation: stamp-slam .45s cubic-bezier(.2,.8,.2,1);
+  }
+  .stamp svg { width: 1.5rem; height: 1.5rem; }
+  .stamp span { font-family: 'Space Mono', monospace; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .done-card h2 { font-family: 'Fraunces', serif; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 0.5rem; }
+  .done-card p { font-size: 0.875rem; color: var(--muted); margin: 0 0 1.75rem; }
+
+  /* transitions */
+  .view-enter-active, .view-leave-active { transition: opacity .3s cubic-bezier(.2,.7,.3,1), transform .3s cubic-bezier(.2,.7,.3,1); }
+  .view-enter-from { opacity: 0; transform: translateY(12px); }
+  .view-leave-to { opacity: 0; transform: translateY(-12px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<%= erb :_lang_toggle, layout: false %>
+
+<div id="app">
+
+  <header class="site">
+    <div class="container site-inner">
+      <div class="logo">
+        <div class="logo-mark">S</div>
+        SUPERINDEX
+      </div>
+      <div class="header-actions">
+        <a href="/" class="back-link">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 12H4m0 0l6-6m-6 6l6 6"/></svg>
+          <%= t('tours.all_scenarios') %>
+        </a>
+        <button class="theme-toggle" @click="toggleTheme" aria-label="<%= t('tours.toggle_theme') %>">
+          <svg v-if="theme === 'dark'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="6"/><path stroke-linecap="round" d="M12 2v1m0 18v1m10-10h-1M3 12H2m17.07-7.07l-.392.393M5.322 18.678l-.393.393m14.141-.001l-.392-.393M5.322 5.322l-.393-.393"/></svg>
+          <svg v-else width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="m21.067 11.857l-.642-.388zm-8.924-8.924l-.388-.642zM21.25 12A9.25 9.25 0 0 1 12 21.25v1.5c5.937 0 10.75-4.813 10.75-10.75zM12 21.25A9.25 9.25 0 0 1 2.75 12h-1.5c0 5.937 4.813 10.75 10.75 10.75zM2.75 12A9.25 9.25 0 0 1 12 2.75v-1.5C6.063 1.25 1.25 6.063 1.25 12zm12.75 2.25A5.75 5.75 0 0 1 9.75 8.5h-1.5a7.25 7.25 0 0 0 7.25 7.25zm4.925-2.781A5.75 5.75 0 0 1 15.5 14.25v1.5a7.25 7.25 0 0 0 6.21-3.505zM9.75 8.5a5.75 5.75 0 0 1 2.781-4.925l-.776-1.284A7.25 7.25 0 0 0 8.25 8.5zM12 2.75a.38.38 0 0 1-.268-.118a.3.3 0 0 1-.082-.155c-.004-.031-.002-.121.105-.186l.776 1.284c.503-.304.665-.861.606-1.299c-.062-.455-.42-1.026-1.137-1.026zm9.71 9.495c-.066.107-.156.109-.187.105a.3.3 0 0 1-.155-.082a.38.38 0 0 1-.118-.268h1.5c0-.717-.571-1.075-1.026-1.137c-.438-.059-.995.103-1.299.606z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow"><%= t('tours.hero.eyebrow') %></div>
+      <h1><%= t('tours.hero.title_line1') %><br><%= t('tours.hero.title_line2') %></h1>
+      <p><%= t('tours.hero.sub') %></p>
+    </div>
+  </section>
+
+  <main class="main container">
+    <transition name="view" mode="out-in">
+
+      <div v-if="view === 'tours'" key="tours" class="tours">
+        <div v-for="tour in tours" :key="tour.id" class="ticket" :class="'ticket--' + tour.id">
+          <img class="ticket-img" :src="'/checkout/images/tours/' + tour.id + '.svg'" alt="" loading="lazy">
+          <div class="ticket-icon" v-html="tour.icon"></div>
+          <div class="ticket-coords">{{ tour.coords }}</div>
+          <div class="ticket-title">{{ tour.title }}</div>
+          <div class="ticket-desc">{{ tour.desc }}</div>
+          <div class="ticket-tear"></div>
+          <div class="ticket-foot">
+            <div class="ticket-price">{{ fmt(tour.price) }}<small>{{ tr('list.per_person') }}</small></div>
+            <button class="ticket-btn" @click="bookNow(tour)">
+              <%= t('tours.list.book') %>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12h16m0 0l-6-6m6 6l-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div v-else-if="view === 'contact'" key="contact" class="card">
+        <h2><%= t('tours.contact.title') %></h2>
+        <p class="hint"><%= t('tours.contact.hint') %></p>
+
+        <div class="selected-tour">
+          <div class="selected-tour-icon" :class="'ticket--' + selectedTour.id" v-html="selectedTour.icon"></div>
+          <span class="selected-tour-body">{{ selectedTour.title }}</span>
+          <span class="selected-tour-price">{{ fmt(selectedTour.price) }}</span>
+        </div>
+
+        <div class="error-banner" v-if="error">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="m14.5 9.5l-5 5m0-5l5 5"/></svg>
+          {{ error }}
+        </div>
+
+        <div class="field">
+          <label><%= t('tours.contact.full_name') %></label>
+          <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="6" r="4"/><path d="M20 17.5c0 2.485 0 4.5-8 4.5s-8-2.015-8-4.5S7.582 13 12 13s8 2.015 8 4.5Z"/></svg>
+          <input type="text" v-model="contact.name" placeholder="<%= t('tours.contact.name_placeholder') %>">
+        </div>
+        <div class="field">
+          <label><%= t('tours.contact.email') %></label>
+          <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12c0-3.771 0-5.657 1.172-6.828S6.229 4 10 4h4c3.771 0 5.657 0 6.828 1.172S22 8.229 22 12s0 5.657-1.172 6.828S17.771 20 14 20h-4c-3.771 0-5.657 0-6.828-1.172S2 15.771 2 12Z"/><path stroke-linecap="round" d="m6 8l2.159 1.8c1.837 1.53 2.755 2.295 3.841 2.295s2.005-.765 3.841-2.296L18 8"/></svg>
+          <input @keyup.enter="confirmBooking" type="email" v-model="contact.email" placeholder="<%= t('tours.contact.email_placeholder') %>">
+        </div>
+
+        <button class="btn btn-primary" @click="confirmBooking" :disabled="submitting" style="margin-bottom: 0.625rem;">
+          {{ submitting ? tr('contact.creating') : tr('contact.confirm') }}
+        </button>
+        <button class="btn btn-ghost" @click="backToTours">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 12H4m0 0l6-6m-6 6l6 6"/></svg>
+          <%= t('tours.contact.back') %>
+        </button>
+      </div>
+
+      <div v-else key="done" class="done-card">
+        <div class="stamp">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 12.5 4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><%= t('tours.done.stamp') %></span>
+        </div>
+        <h2><%= t('tours.done.title') %></h2>
+        <p>{{ tr('done.sent', { email: contact.email }) }}</p>
+        <button class="btn btn-primary" @click="startOver">
+          <%= t('tours.done.again') %>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12h16m0 0l-6-6m6 6l-6 6"/></svg>
+        </button>
+      </div>
+
+    </transition>
+  </main>
+
+</div>
+
+<script src="https://unpkg.com/bolder-checkout@0.1.0/dist/checkout.iife.js"></script>
+<script>
+const TOURS = <%= tours.to_json %>;
+const I18N = <%= i18n_tree('tours').to_json %>;
+const NUMBER_LOCALE = '<%= number_locale %>';
+const tr = (path, vars = {}) => {
+  let s = path.split('.').reduce((n, k) => (n == null ? n : n[k]), I18N);
+  if (typeof s !== 'string') return path;
+  for (const k in vars) s = s.split('%{' + k + '}').join(vars[k]);
+  return s;
+};
+const fmt = (clp) => '$' + clp.toLocaleString(NUMBER_LOCALE);
+
+// Presentational-only flavor (icon + a rough coordinate tag for the
+// field-dossier styling) layered on top of the server's tour list, keyed
+// by the stable id — has no bearing on price or the order created.
+const TOUR_FLAVOR = {
+  patagonia: { coords: '51.0°S · TORRES DEL PAINE', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><g fill="none"><circle cx="11.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M9 17.5L6 22"/><path fill="currentColor" d="m10.375 11.246l.746.074zm-.162 1.622l.746.074zm3.79-1.533l-.48.577zm.081.068l.48-.576zm3.831 0l-.48-.576zm1.565-.327a.75.75 0 0 0-.96-1.152zm-5.252 8.988l.747-.067zm-.575 2.002a.75.75 0 1 0 1.494-.133zm1.66-9.791l-.256.704zm1.373 0l.257.704zm-4.593-2.033l-.18.728zm.15.056l-.243.71zm1.238.627l.428-.615zm-1.664 5.21l.397-.636zm1.664 1.236l-.584.47zm.398.65l-.684.307zm-3.674-3.462l-.716.224zm.269.548l-.615.43zm.011-4.423l.682.311zm.824-.581l-.065-.747zm-1.68 1.068l-.162 1.622l1.492.15l.162-1.623zm3.894.74l.081.069l.96-1.153l-.081-.068zm4.872.069l1.085-.904l-.96-1.152l-1.085.903zm-4.914 8.15l.172 1.936l1.494-.133l-.172-1.936zm.123-8.15c.555.462.973.824 1.453 1l.514-1.41c-.174-.063-.358-.202-1.007-.743zm3.831-1.153c-.648.54-.832.68-1.007.743l.515 1.41c.48-.176.897-.538 1.452-1zm-2.378 2.153a2.75 2.75 0 0 0 1.886 0l-.515-1.41a1.25 1.25 0 0 1-.857 0z" /><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M19 22V8M8 10l-1.672.557A1.94 1.94 0 0 0 5 12.4a.97.97 0 0 0 .537.868L8 14.5"/></g></svg>' },
+  atacama:   { coords: '23.6°S · SAN PEDRO',        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><g fill="none"><path stroke="currentColor" d="M19.9 2.307a.483.483 0 0 0-.9 0l-.43 1.095a.48.48 0 0 1-.272.274l-1.091.432a.486.486 0 0 0 0 .903l1.091.432a.48.48 0 0 1 .272.273L19 6.81c.162.41.74.41.9 0l.43-1.095a.48.48 0 0 1 .273-.273l1.091-.432a.486.486 0 0 0 0-.903l-1.091-.432a.48.48 0 0 1-.273-.274zM16.033 8.13a.483.483 0 0 0-.9 0l-.157.399a.48.48 0 0 1-.272.273l-.398.158a.486.486 0 0 0 0 .903l.398.157c.125.05.223.148.272.274l.157.399c.161.41.739.41.9 0l.157-.4a.48.48 0 0 1 .272-.273l.398-.157a.486.486 0 0 0 0-.903l-.398-.158a.48.48 0 0 1-.272-.273z"/><path fill="currentColor" d="m21.067 11.857l-.642-.388zm-8.924-8.924l-.388-.642zM21.25 12A9.25 9.25 0 0 1 12 21.25v1.5c5.937 0 10.75-4.813 10.75-10.75zM12 21.25A9.25 9.25 0 0 1 2.75 12h-1.5c0 5.937 4.813 10.75 10.75 10.75zM2.75 12A9.25 9.25 0 0 1 12 2.75v-1.5C6.063 1.25 1.25 6.063 1.25 12zm12.75 2.25A5.75 5.75 0 0 1 9.75 8.5h-1.5a7.25 7.25 0 0 0 7.25 7.25zm4.925-2.781A5.75 5.75 0 0 1 15.5 14.25v1.5a7.25 7.25 0 0 0 6.21-3.505zM9.75 8.5a5.75 5.75 0 0 1 2.781-4.925l-.776-1.284A7.25 7.25 0 0 0 8.25 8.5zM12 2.75a.38.38 0 0 1-.268-.118a.3.3 0 0 1-.082-.155c-.004-.031-.002-.121.105-.186l.776 1.284c.503-.304.665-.861.606-1.299c-.062-.455-.42-1.026-1.137-1.026zm9.71 9.495c-.066.107-.156.109-.187.105a.3.3 0 0 1-.155-.082a.38.38 0 0 1-.118-.268h1.5c0-.717-.571-1.075-1.026-1.137c-.438-.059-.995.103-1.299.606z"/></g></svg>' },
+  chiloe:    { coords: '42.6°S · ANCUD',             icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M22 8.786c-1.588-.352-2.404-1.216-3.08-2.178c-.424-.602-1.355-.565-1.815.013C16.055 7.943 14.485 9 12 9C9.493 9 7.918 7.655 6.867 6.389c-.44-.53-1.28-.522-1.665.043C4.5 7.462 3.684 8.412 2 8.786m20 10c-1.588-.352-2.404-1.216-3.08-2.178c-.424-.602-1.355-.566-1.815.013C16.055 17.943 14.485 19 12 19c-2.507 0-4.082-1.345-5.133-2.611c-.44-.53-1.28-.522-1.665.043c-.701 1.03-1.518 1.98-3.202 2.354m20-5c-1.588-.352-2.404-1.216-3.08-2.178c-.424-.602-1.355-.566-1.815.013C16.055 12.943 14.485 14 12 14c-2.507 0-4.082-1.345-5.133-2.611c-.44-.53-1.28-.522-1.665.043c-.701 1.03-1.518 1.98-3.202 2.354"/></svg>' },
+  wine:      { coords: '34.6°S · COLCHAGUA',         icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><g fill="none"><path fill="currentColor" d="M12.75 15.286a.75.75 0 0 0-1.5 0zm3 6.464a.75.75 0 0 0 0-1.5zm-7.5-1.5a.75.75 0 0 0 0 1.5zm3-4.964V21h1.5v-5.714zm4.5 4.964H12v1.5h3.75zm-3.75 0H8.25v1.5H12zM6.895 3.75h10.21v-1.5H6.895zM18.25 4.895V8h1.5V4.895zM5.75 8V4.895h-1.5V8zM12 14.25A6.25 6.25 0 0 1 5.75 8h-1.5A7.75 7.75 0 0 0 12 15.75zM18.25 8A6.25 6.25 0 0 1 12 14.25v1.5A7.75 7.75 0 0 0 19.75 8zm-1.145-4.25c.633 0 1.145.513 1.145 1.145h1.5a2.645 2.645 0 0 0-2.645-2.645zm-10.21-1.5A2.645 2.645 0 0 0 4.25 4.895h1.5c0-.632.513-1.145 1.145-1.145z"/><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M5.5 9S7.581 8.087 9 8c2.465-.152 3.535 2.152 6 2c1.419-.087 3.5-1 3.5-1"/></g></svg>' }
+};
+
+const { createApp } = Vue;
+
+createApp({
+  data() {
+    return {
+      view: 'tours', // 'tours' | 'contact' | 'done'
+      theme: 'light',
+      tours: TOURS.map(t => ({ ...t, ...(I18N.items[t.id] || {}), ...(TOUR_FLAVOR[t.id] || {}) })),
+      selectedTour: null,
+      contact: { name: '', email: '' },
+      error: '',
+      submitting: false
+    };
+  },
+  mounted() {
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    this.theme = savedTheme;
+    document.documentElement.setAttribute('data-theme', this.theme);
+  },
+  methods: {
+    fmt,
+    tr,
+    toggleTheme() {
+      this.theme = this.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', this.theme);
+      localStorage.setItem('theme', this.theme);
+    },
+    bookNow(tour) {
+      this.selectedTour = tour;
+      this.error = '';
+      this.view = 'contact';
+    },
+    backToTours() {
+      this.view = 'tours';
+    },
+    async confirmBooking() {
+      this.error = '';
+      if (!this.contact.name || !this.contact.email) {
+        this.error = tr('errors.name_email_required');
+        return;
+      }
+
+      this.submitting = true;
+      try {
+        const res = await fetch('/checkout/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tour_id: this.selectedTour.id, contact: this.contact })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || tr('errors.failed', { status: res.status }));
+
+        // Embedded mode — the checkout opens in a slide-out panel on this page.
+        // Bolder.checkout comes from Bolder's checkout embed script,
+        // served at https://unpkg.com/bolder-checkout@0.1.0/dist/checkout.iife.js (not part of the published source).
+        // For redirect-based payment methods (PayPal, Webpay, Khipu), the SDK
+        // navigates the top-level window to the gateway and detects the return
+        // automatically via handleReturn() running at SDK load time.
+        const session = Bolder.checkout.open({
+          checkoutUrl: data.checkout_url,
+          pollUrl: `/checkout/bookings/${data.booking_id}/status`
+        });
+        session.on('success', () => { this.view = 'done'; });
+
+        // Alternative — hosted redirect mode (no iframe):
+        // Replace the open() call above with redirect(), then detect the return
+        // in mounted(). No URL-building required — the SDK handles return_url.
+        //
+        //   Bolder.checkout.redirect({ checkoutUrl: data.checkout_url });
+        //   // optional: pass a custom returnUrl, defaults to location.href
+        //
+        // In mounted(), detect the return:
+        //   const ret = Bolder.checkout.getLastReturn(); // { sessionCode, status } | null
+        //   if (ret?.status === 'success') this.view = 'done';
+      } catch (err) {
+        console.error(err);
+        this.error = err.message || tr('errors.generic');
+      } finally {
+        this.submitting = false;
+      }
+    },
+    startOver() {
+      this.selectedTour = null;
+      this.contact = { name: '', email: '' };
+      this.error = '';
+      this.view = 'tours';
+    }
+  }
+}).mount('#app');
+</script>
+</body>
+</html>

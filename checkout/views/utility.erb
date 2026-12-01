@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= t('utility.title') %></title>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --bg: #eef1ee;
+    --card: #ffffff;
+    --ink: #0e2421;
+    --ink-soft: #1f3a36;
+    --muted: #5b6d68;
+    --faint: #8c9d97;
+    --line: #d7ded9;
+    --line-strong: #b9c4bd;
+    --teal: #0f4c45;
+    --teal-soft: #e2eeec;
+    --signal: #1f9d63;
+    --signal-soft: #e2f3e9;
+    --due: #c2790a;
+    --due-soft: #fbedda;
+    --error: #b3261e;
+    --error-bg: #fdecea;
+    --shadow-sm: 0 1px 2px rgba(14,36,33,0.06);
+    --shadow-lg: 0 14px 32px rgba(14,36,33,0.14);
+  }
+
+  html[data-theme="dark"] {
+    --bg: #07120f;
+    --card: #0c1b17;
+    --ink: #e7f3ef;
+    --ink-soft: #c7dcd6;
+    --muted: #8fa39d;
+    --faint: #50625c;
+    --line: #16291f;
+    --line-strong: #1f3a2e;
+    --teal: #67b3a4;
+    --teal-soft: #102420;
+    --signal: #34d186;
+    --signal-soft: #0f2419;
+    --due: #e7a23f;
+    --due-soft: #2a1f0f;
+    --error: #f0867f;
+    --error-bg: #2a1513;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+    --shadow-lg: 0 14px 32px rgba(0,0,0,0.55);
+  }
+
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; transition: background-color .3s ease; }
+  body {
+    margin: 0;
+    font-family: 'Work Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.55;
+    transition: background-color .3s ease, color .3s ease;
+  }
+  button { font-family: inherit; color: inherit; }
+  svg { display: block; }
+
+  .container { max-width: 30rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* header */
+  header.site {
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(160%) blur(12px);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    position: sticky; top: 0; z-index: 50;
+    display: none;
+  }
+  .site-inner { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+  .logo { font-weight: 600; font-size: 0.9375rem; letter-spacing: -0.01em; display: flex; align-items: center; gap: 0.625rem; font-family: 'Big Shoulders Display', sans-serif; text-transform: uppercase; }
+  .logo-mark {
+    width: 1.625rem; height: 1.625rem;
+    background: var(--teal); color: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.875rem; font-weight: 600;
+    border-radius: 0.375rem; letter-spacing: 0;
+    font-family: 'Big Shoulders Display', sans-serif;
+  }
+  .header-actions { display: flex; align-items: center; gap: 1.25rem; }
+  .back-link { font-size: 0.8125rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.375rem; }
+  .back-link:hover { color: var(--ink); }
+  .back-link svg { width: 0.8125rem; height: 0.8125rem; }
+  .theme-toggle {
+    width: 2.25rem; height: 2.25rem; border-radius: 0.5rem; border: 1px solid var(--line);
+    background: var(--card); display: flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: border-color .2s;
+  }
+  .theme-toggle:hover { border-color: var(--line-strong); }
+  .theme-toggle svg { width: 1rem; height: 1rem; }
+
+  /* hero */
+  .hero { padding: 4.5rem 0 3rem; text-align: center; background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 60%, transparent) 0%, var(--bg) 100%), url('/checkout/images/heroes/utility.svg') center top / cover no-repeat; }
+  .eyebrow { font-size: 0.75rem; color: var(--signal); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.875rem; font-weight: 600; font-family: 'JetBrains Mono', monospace; display: flex; align-items: center; justify-content: center; gap: 0.4375rem; }
+  .eyebrow-dot { width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 3px var(--signal-soft); }
+  .hero h1 { font-family: 'Big Shoulders Display', sans-serif; font-size: clamp(1.875rem, 4.8vw, 2.75rem); line-height: 1.02; margin: 0; letter-spacing: -0.02em; font-weight: 600; text-transform: uppercase; }
+  .hero p { font-size: 0.9375rem; color: var(--muted); margin: 1rem auto 0; max-width: 24rem; font-weight: 400; }
+
+  .main { padding-bottom: 5rem; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 0.875rem;
+    padding: 1.5rem 1.375rem; box-shadow: var(--shadow-sm);
+  }
+  .card h2 { font-family: 'Big Shoulders Display', sans-serif; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 0.25rem; text-transform: uppercase; }
+  .card .hint { color: var(--muted); font-size: 0.8125rem; margin: 0 0 1.25rem; }
+
+  .field { position: relative; margin-bottom: 1rem; }
+  .field-icon { position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%); color: var(--faint); width: 0.9375rem; height: 0.9375rem; }
+  .field label {
+    position: absolute; top: -0.5rem; left: 0.6875rem;
+    background: var(--card); padding: 0 0.4375rem;
+    font-size: 0.6875rem; color: var(--muted); font-weight: 400; z-index: 1;
+  }
+  .field input {
+    width: 100%; padding: 0.8125rem 0.875rem 0.8125rem 2.125rem;
+    border: 1px solid var(--line); border-radius: 0.5rem;
+    font-family: inherit; font-size: 0.875rem; color: var(--ink);
+    background: var(--card); transition: border-color .15s, box-shadow .15s; outline: none;
+  }
+  .field input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 12%, transparent); }
+  .field input::placeholder { color: var(--faint); }
+
+  /* invoice stub */
+  .invoice { background: var(--ink); color: var(--bg); border-radius: 0.875rem; padding: 1.5rem 1.375rem 1.25rem; margin-bottom: 1.25rem; position: relative; overflow: hidden; }
+  html[data-theme="dark"] .invoice { background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+  .invoice-head { display: flex; justify-content: space-between; align-items: flex-start; }
+  .invoice-name { font-family: 'Big Shoulders Display', sans-serif; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+  .invoice-plan { font-size: 0.75rem; color: color-mix(in srgb, var(--bg) 60%, transparent); margin-top: 0.1875rem; }
+  html[data-theme="dark"] .invoice-plan { color: var(--muted); }
+  .invoice-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.625rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--signal); background: color-mix(in srgb, var(--signal) 18%, transparent); padding: 0.25rem 0.5rem; border-radius: 999px; }
+
+  .invoice-tear { position: relative; margin: 1.125rem -1.375rem; border-top: 1px dashed color-mix(in srgb, var(--bg) 35%, transparent); }
+  html[data-theme="dark"] .invoice-tear { border-top-color: var(--line); }
+  .invoice-tear::before, .invoice-tear::after { content: ''; position: absolute; top: -0.5rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--bg); }
+  .invoice-tear::before { left: -0.5rem; }
+  .invoice-tear::after { right: -0.5rem; }
+
+  .invoice-balance-label { font-size: 0.75rem; color: color-mix(in srgb, var(--bg) 60%, transparent); }
+  html[data-theme="dark"] .invoice-balance-label { color: var(--muted); }
+  .invoice-balance { font-family: 'JetBrains Mono', monospace; font-size: 2rem; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 0.25rem; }
+
+  .actions { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+
+  /* persuasive offers */
+  .offer-card {
+    position: relative; border-radius: 0.875rem; padding: 1.0625rem 1.125rem;
+    margin-bottom: 0.875rem; border: 1.5px dashed var(--signal);
+    background: var(--signal-soft); overflow: hidden;
+  }
+  .offer-card--scarce { border-color: var(--due); background: var(--due-soft); }
+  .offer-eyebrow {
+    display: flex; align-items: center; gap: 0.375rem;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--signal); margin-bottom: 0.4375rem;
+  }
+  .offer-card--scarce .offer-eyebrow { color: var(--due); }
+  .offer-eyebrow svg { width: 0.8125rem; height: 0.8125rem; }
+  .offer-title { font-family: 'Big Shoulders Display', sans-serif; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; text-transform: uppercase; margin-bottom: 0.3125rem; }
+  .offer-copy { font-size: 0.8125rem; color: var(--ink-soft); line-height: 1.5; margin-bottom: 0.8125rem; }
+  .offer-copy .accent { font-family: 'JetBrains Mono', monospace; font-weight: 500; color: var(--ink); }
+  .offer-cta {
+    display: inline-flex; align-items: center; gap: 0.4375rem; cursor: pointer;
+    background: var(--signal); color: #fff; border: none; border-radius: 0.5rem;
+    padding: 0.5625rem 0.875rem; font-size: 0.8125rem; font-weight: 500;
+    transition: opacity .2s, transform .2s;
+  }
+  .offer-card--scarce .offer-cta { background: var(--due); }
+  .offer-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+  .offer-cta svg { width: 0.875rem; height: 0.875rem; }
+
+  /* plan gauges */
+  .plan-list { display: flex; flex-direction: column; gap: 0.625rem; margin-bottom: 1.25rem; }
+  .plan-row {
+    display: flex; align-items: center; gap: 0.875rem;
+    border: 1px solid var(--line); border-radius: 0.75rem; padding: 0.75rem 0.9375rem;
+    cursor: pointer; transition: border-color .2s, box-shadow .2s;
+  }
+  .plan-row:hover { border-color: var(--line-strong); }
+  @keyframes plan-snap {
+    0% { transform: scale(.97); }
+    55% { transform: scale(1.012); }
+    100% { transform: scale(1); }
+  }
+  .plan-row.selected { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); animation: plan-snap .3s cubic-bezier(.2,.8,.2,1); }
+
+  .gauge { flex-shrink: 0; position: relative; width: 2.75rem; height: 2.75rem; }
+  .gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .gauge circle { fill: none; stroke-width: 4; }
+  .gauge .gauge-track { stroke: var(--line); }
+  .gauge .gauge-fill { stroke: var(--teal); stroke-linecap: round; transition: stroke-dashoffset .5s cubic-bezier(.2,.7,.3,1); }
+  .plan-row.selected .gauge .gauge-fill { stroke: var(--signal); }
+
+  .plan-body { flex: 1; min-width: 0; }
+  .plan-title { font-size: 0.875rem; font-weight: 500; }
+  .plan-speed { font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; color: var(--muted); margin-top: 0.0625rem; }
+  .plan-price { font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
+
+  /* extras */
+  .extra-list { display: flex; flex-direction: column; gap: 0.625rem; margin-bottom: 1.25rem; }
+  .extra {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.875rem 1rem; border: 1px solid var(--line); border-radius: 0.75rem;
+    cursor: pointer; transition: border-color .2s; background: var(--card);
+  }
+  .extra:hover { border-color: var(--line-strong); }
+  .extra.checked { border-color: var(--teal); }
+  .extra.sold-out { cursor: not-allowed; opacity: 0.5; }
+  .extra-icon { width: 1.875rem; height: 1.875rem; border-radius: 0.5rem; background: var(--bg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--muted); }
+  .extra-icon svg { width: 1rem; height: 1rem; }
+  .extra-box {
+    width: 1.125rem; height: 1.125rem; border-radius: 0.3125rem;
+    border: 1.5px solid var(--line-strong); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .15s; color: var(--bg);
+  }
+  .extra.checked .extra-box { background: var(--teal); border-color: var(--teal); }
+  .extra-box svg { width: 0.625rem; height: 0.625rem; opacity: 0; transition: opacity .15s; }
+  .extra.checked .extra-box svg { opacity: 1; }
+  .extra-body { flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 0.625rem; }
+  .extra-name { font-size: 0.875rem; font-weight: 500; }
+  .extra-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.125rem; }
+  .extra-price { font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
+  .extra-stock { font-size: 0.6875rem; color: var(--muted); }
+
+  /* summary + promo stamp */
+  .summary { background: var(--bg); border-radius: 0.75rem; padding: 0.875rem 1rem; margin-bottom: 1.25rem; }
+  .summary-row { display: flex; justify-content: space-between; font-size: 0.8125rem; padding: 0.25rem 0; color: var(--ink-soft); }
+  .summary-row.total { font-weight: 600; border-top: 1px dashed var(--line-strong); margin-top: 0.375rem; padding-top: 0.5rem; color: var(--ink); }
+  .summary-row .val { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+  @keyframes stamp-down {
+    0% { opacity: 0; transform: scale(1.5); }
+    70% { opacity: 1; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .promo-stamp {
+    display: flex; align-items: center; gap: 0.4375rem;
+    border: 1.5px solid var(--signal); color: var(--signal);
+    border-radius: 0.5rem; padding: 0.5rem 0.75rem; margin: 0.625rem 0;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; font-weight: 500;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    animation: stamp-down .4s cubic-bezier(.2,.8,.2,1);
+  }
+  .promo-stamp svg { width: 0.875rem; height: 0.875rem; flex-shrink: 0; }
+
+  .error-banner { background: var(--error-bg); color: var(--error); padding: 0.75rem 1rem; border-radius: 0.5rem; font-size: 0.8125rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .error-banner svg { width: 0.9375rem; height: 0.9375rem; flex-shrink: 0; }
+
+  .btn {
+    padding: 0.875rem 1.5rem; border-radius: 0.5rem; cursor: pointer;
+    font-size: 0.875rem; font-weight: 500; letter-spacing: -0.005em;
+    transition: opacity .2s, transform .2s, box-shadow .2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    border: 1px solid transparent; width: 100%;
+  }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover:not(:disabled) { opacity: 0.88; transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+  .btn-primary:disabled { background: var(--line-strong); color: var(--faint); cursor: not-allowed; }
+  .btn-secondary { background: var(--bg); color: var(--ink); border-color: var(--line); }
+  .btn-secondary:hover { border-color: var(--line-strong); }
+  .btn-ghost { background: transparent; color: var(--muted); }
+  .btn-ghost:hover { color: var(--ink); }
+
+  /* done */
+  .done-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 0.875rem;
+    padding: 3rem 1.5rem; text-align: center; box-shadow: var(--shadow-sm);
+  }
+  .done-check {
+    width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--signal-soft);
+    color: var(--signal); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem;
+  }
+  .done-check svg { width: 1.625rem; height: 1.625rem; }
+  .done-card h2 { font-family: 'Big Shoulders Display', sans-serif; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 0.5rem; text-transform: uppercase; }
+  .done-card p { font-size: 0.875rem; color: var(--muted); margin: 0 0 1.75rem; }
+
+  /* transitions */
+  .view-enter-active, .view-leave-active { transition: opacity .3s cubic-bezier(.2,.7,.3,1), transform .3s cubic-bezier(.2,.7,.3,1); }
+  .view-enter-from { opacity: 0; transform: translateY(12px); }
+  .view-leave-to { opacity: 0; transform: translateY(-12px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <header class="site">
+    <div class="container site-inner">
+      <div class="logo">
+        <div class="logo-mark">A</div>
+        ANDES FIBER
+      </div>
+      <div class="header-actions">
+        <a href="/" class="back-link">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 12H4m0 0l6-6m-6 6l6 6"/></svg>
+          <%= t('utility.all_scenarios') %>
+        </a>
+        <button class="theme-toggle" @click="toggleTheme" aria-label="<%= t('utility.toggle_dark') %>">
+          <svg v-if="theme === 'dark'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="6"/><path stroke-linecap="round" d="M12 2v1m0 18v1m10-10h-1M3 12H2m17.07-7.07l-.392.393M5.322 18.678l-.393.393m14.141-.001l-.392-.393M5.322 5.322l-.393-.393"/></svg>
+          <svg v-else width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="m21.067 11.857l-.642-.388zm-8.924-8.924l-.388-.642zM21.25 12A9.25 9.25 0 0 1 12 21.25v1.5c5.937 0 10.75-4.813 10.75-10.75zM12 21.25A9.25 9.25 0 0 1 2.75 12h-1.5c0 5.937 4.813 10.75 10.75 10.75zM2.75 12A9.25 9.25 0 0 1 12 2.75v-1.5C6.063 1.25 1.25 6.063 1.25 12zm12.75 2.25A5.75 5.75 0 0 1 9.75 8.5h-1.5a7.25 7.25 0 0 0 7.25 7.25zm4.925-2.781A5.75 5.75 0 0 1 15.5 14.25v1.5a7.25 7.25 0 0 0 6.21-3.505zM9.75 8.5a5.75 5.75 0 0 1 2.781-4.925l-.776-1.284A7.25 7.25 0 0 0 8.25 8.5zM12 2.75a.38.38 0 0 1-.268-.118a.3.3 0 0 1-.082-.155c-.004-.031-.002-.121.105-.186l.776 1.284c.503-.304.665-.861.606-1.299c-.062-.455-.42-1.026-1.137-1.026zm9.71 9.495c-.066.107-.156.109-.187.105a.3.3 0 0 1-.155-.082a.38.38 0 0 1-.118-.268h1.5c0-.717-.571-1.075-1.026-1.137c-.438-.059-.995.103-1.299.606z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow"><span class="eyebrow-dot"></span><%= t('utility.hero.eyebrow') %></div>
+      <h1><%= t('utility.hero.title_a') %><br><%= t('utility.hero.title_b') %></h1>
+      <p><%= t('utility.hero.sub') %></p>
+    </div>
+  </section>
+
+  <main class="main container">
+    <transition name="view" mode="out-in">
+
+      <div v-if="view === 'lookup'" key="lookup" class="card">
+        <h2><%= t('utility.lookup.title') %></h2>
+        <p class="hint"><%= t('utility.lookup.hint') %></p>
+
+        <div class="error-banner" v-if="error">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="m14.5 9.5l-5 5m0-5l5 5"/></svg>
+          {{ error }}
+        </div>
+
+        <div class="field">
+          <label><%= t('utility.lookup.account_number') %></label>
+          <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"><g fill="currentColor"><path d="M7 15a1 1 0 1 1-2 0a1 1 0 0 1 2 0m3 0a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></g><path stroke="currentColor" stroke-width="1.5" d="M2 15c0-1.886 0-2.828.586-3.414S4.114 11 6 11h12c1.886 0 2.828 0 3.414.586S22 13.114 22 15s0 2.828-.586 3.414S19.886 19 18 19H6c-1.886 0-2.828 0-3.414-.586S2 16.886 2 15Z"/><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M7 11L3 4m14 7l4-7m-7 11h4m-.833-9.603A5.502 5.502 0 0 0 7 5.397"/></svg>
+          <input type="text" v-model="accountNumber" @keyup.enter="lookupAccount" placeholder="1001-AA">
+        </div>
+
+        <button class="btn btn-primary" @click="lookupAccount" :disabled="looking">
+          {{ looking ? t('lookup.looking') : t('lookup.button') }}
+        </button>
+      </div>
+
+      <div v-else-if="view === 'account'" key="account" class="card">
+        <h2>{{ account.name }}</h2>
+        <p class="hint">{{ t('account.current_plan', { plan: account.plan }) }}</p>
+
+        <div class="invoice">
+          <div class="invoice-head">
+            <div>
+              <div class="invoice-name">{{ account.account_number }}</div>
+              <div class="invoice-plan">{{ account.plan }}</div>
+            </div>
+            <span class="invoice-badge"><%= t('utility.account.active') %></span>
+          </div>
+          <div class="invoice-tear"></div>
+          <div class="invoice-balance-label"><%= t('utility.account.balance_due') %></div>
+          <div class="invoice-balance">{{ fmt(account.balance_due) }}</div>
+        </div>
+
+        <div class="offer-card" v-if="upgradePlan">
+          <div class="offer-eyebrow">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 10c0-1.414 0-2.121.44-2.56C7.878 7 8.585 7 10 7h4c1.414 0 2.121 0 2.56.44c.44.439.44 1.146.44 2.56v4c0 1.414 0 2.121-.44 2.56c-.439.44-1.146.44-2.56.44h-4c-1.414 0-2.121 0-2.56-.44C7 16.122 7 15.415 7 14z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12.429 10L11 12h2l-1.429 2"/><path d="M4 12c0-3.771 0-5.657 1.172-6.828S8.229 4 12 4s5.657 0 6.828 1.172S20 8.229 20 12s0 5.657-1.172 6.828S15.771 20 12 20s-5.657 0-6.828-1.172S4 15.771 4 12Z"/></svg>
+            <%= t('utility.account.faster_line') %>
+          </div>
+          <div class="offer-title">{{ t('account.speed_offer', { ratio: upgradeSpeedRatio, delta: fmt(upgradePriceDelta) }) }}</div>
+          <div class="offer-copy">
+            {{ t('account.tops_out', { plan: account.plan }) }} <span class="accent">{{ upgradePlan.title }}</span> {{ t('account.runs', { speed: planSpeed(upgradePlan) }) }}
+            <template v-if="upgradeUnlocksPromo"> <%= t('utility.account.loyalty_auto') %></template>
+          </div>
+          <button class="offer-cta" @click="startUpgrade(upgradePlan)">
+            {{ t('account.upgrade_to', { plan: upgradePlan.title }) }}
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12h16m0 0l-6-6m6 6l-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="offer-card offer-card--scarce" v-if="featuredExtra">
+          <div class="offer-eyebrow">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 2.5"/></svg>
+            {{ t('account.only_left', { count: featuredExtra.stock }) }}
+          </div>
+          <div class="offer-title">{{ featuredExtra.title }}</div>
+          <div class="offer-copy">
+            <%= t('utility.account.bundle_a') %> <span class="accent">{{ fmt(featuredExtra.price) }}{{ t('per_mo') }}</span> <%= t('utility.account.bundle_b') %>
+          </div>
+          <button class="offer-cta" @click="startExtraOffer(featuredExtra)">
+            <%= t('utility.account.add_to_plan') %>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12h16m0 0l-6-6m6 6l-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" @click="payAsIs">{{ t('account.pay', { amount: fmt(account.balance_due) }) }}</button>
+          <button class="btn btn-secondary" @click="startSwitch"><%= t('utility.account.switch_instead') %></button>
+        </div>
+      </div>
+
+      <div v-else-if="view === 'switch'" key="switch" class="card">
+        <h2><%= t('utility.switch.title') %></h2>
+        <p class="hint"><%= t('utility.switch.hint') %></p>
+
+        <div class="error-banner" v-if="error">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="m14.5 9.5l-5 5m0-5l5 5"/></svg>
+          {{ error }}
+        </div>
+
+        <div class="plan-list">
+          <div v-for="plan in catalog.plans" :key="plan.slug" class="plan-row" :class="{ selected: selectedPlanId === plan.variant_id }" @click="pickPlan(plan)">
+            <div class="gauge">
+              <svg viewBox="0 0 44 44">
+                <circle class="gauge-track" cx="22" cy="22" r="18"/>
+                <circle class="gauge-fill" cx="22" cy="22" r="18" stroke-dasharray="113.1" :stroke-dashoffset="113.1 * (1 - planSpeedPct(plan) / 100)"/>
+              </svg>
+            </div>
+            <div class="plan-body">
+              <div class="plan-title">{{ plan.title }}</div>
+              <div class="plan-speed">{{ planSpeed(plan) }} Mbps</div>
+            </div>
+            <div class="plan-price">{{ fmt(plan.price) }}{{ t('per_mo') }}</div>
+          </div>
+        </div>
+
+        <div class="extra-list">
+          <div v-for="extra in catalog.extras" :key="extra.slug" class="extra" :class="{ checked: selectedExtraIds.includes(extra.variant_id), 'sold-out': extra.stock <= 0 }" @click="toggleExtra(extra)">
+            <div class="extra-icon">
+              <svg v-if="extra.slug === 'router-rental'" width="24" height="24" viewBox="0 0 24 24" fill="none"><g fill="currentColor"><path d="M7 15a1 1 0 1 1-2 0a1 1 0 0 1 2 0m3 0a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></g><path stroke="currentColor" stroke-width="1.5" d="M2 15c0-1.886 0-2.828.586-3.414S4.114 11 6 11h12c1.886 0 2.828 0 3.414.586S22 13.114 22 15s0 2.828-.586 3.414S19.886 19 18 19H6c-1.886 0-2.828 0-3.414-.586S2 16.886 2 15Z"/></svg>
+              <svg v-else width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10.417c0-3.198 0-4.797.378-5.335c.377-.537 1.88-1.052 4.887-2.081l.573-.196C10.405 2.268 11.188 2 12 2s1.595.268 3.162.805l.573.196c3.007 1.029 4.51 1.544 4.887 2.081C21 5.62 21 7.22 21 10.417v1.574c0 5.638-4.239 8.375-6.899 9.536C13.38 21.842 13.02 22 12 22s-1.38-.158-2.101-.473C7.239 20.365 3 17.63 3 11.991z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9.5 12.4l1.429 1.6l3.571-4"/></svg>
+            </div>
+            <div class="extra-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+            </div>
+            <div class="extra-body">
+              <span class="extra-name">{{ extra.title }}</span>
+              <div class="extra-meta">
+                <span class="extra-price">{{ extra.stock <= 0 ? t('switch.sold_out') : '+' + fmt(extra.price) }}</span>
+                <span class="extra-stock" v-if="extra.stock > 0 && extra.stock <= 5">{{ t('switch.left', { count: extra.stock }) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="promo-stamp" v-if="promoEligible(switchTotal)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><g fill="none"><path stroke="currentColor" stroke-width="1.5" d="M9.781 3.89c.564-.48.846-.72 1.14-.861a2.5 2.5 0 0 1 2.157 0c.295.14.577.38 1.14.861c.225.192.337.287.457.367a2.5 2.5 0 0 0 .908.376c.141.028.288.04.582.064c.739.058 1.108.088 1.416.197a2.5 2.5 0 0 1 1.525 1.524c.109.309.138.678.197 1.416c.023.294.035.441.063.583c.064.324.192.633.376.907c.08.12.176.232.367.457c.48.564.721.846.862 1.14a2.5 2.5 0 0 1 0 2.157c-.14.294-.381.576-.862 1.14a5 5 0 0 0-.367.457a2.5 2.5 0 0 0-.376.907c-.028.142-.04.289-.063.583c-.059.738-.088 1.108-.197 1.416a2.5 2.5 0 0 1-1.525 1.524c-.308.11-.677.139-1.416.197c-.294.024-.44.036-.582.064a2.5 2.5 0 0 0-.908.376a5 5 0 0 0-.456.367c-.564.48-.846.72-1.14.861a2.5 2.5 0 0 1-2.157 0c-.295-.14-.577-.38-1.14-.861a5 5 0 0 0-.457-.367a2.5 2.5 0 0 0-.908-.376a5 5 0 0 0-.582-.064c-.739-.058-1.108-.088-1.416-.197a2.5 2.5 0 0 1-1.525-1.524c-.109-.308-.138-.678-.197-1.416a5 5 0 0 0-.063-.583a2.5 2.5 0 0 0-.376-.907c-.08-.12-.176-.232-.367-.457c-.48-.564-.721-.846-.862-1.14a2.5 2.5 0 0 1 0-2.157c.141-.294.381-.576.862-1.14c.191-.225.287-.337.367-.457a2.5 2.5 0 0 0 .376-.907c.028-.142.04-.289.063-.583c.059-.738.088-1.107.197-1.416A2.5 2.5 0 0 1 6.42 4.894c.308-.109.677-.139 1.416-.197c.294-.024.44-.036.582-.064a2.5 2.5 0 0 0 .908-.376c.12-.08.232-.175.456-.367Z"/><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="m9 15l6-6"/><path fill="currentColor" d="M15.5 14.5a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5-5a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></g></svg>
+          <%= t('utility.switch.promo_stamp') %>
+        </div>
+
+        <button class="btn btn-primary" @click="confirmSwitch" style="margin-bottom: 0.625rem;">
+          <%= t('utility.switch.continue') %>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12h16m0 0l-6-6m6 6l-6 6"/></svg>
+        </button>
+        <button class="btn btn-ghost" @click="view = 'account'">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 12H4m0 0l6-6m-6 6l6 6"/></svg>
+          <%= t('utility.back') %>
+        </button>
+      </div>
+
+      <div v-else-if="view === 'contact'" key="contact" class="card">
+        <h2><%= t('utility.contact.title') %></h2>
+        <p class="hint"><%= t('utility.contact.hint') %></p>
+
+        <div class="summary" v-if="action === 'pay'">
+          <div class="summary-row total"><span><%= t('utility.contact.total') %></span><span class="val">{{ fmt(account.balance_due) }}</span></div>
+        </div>
+        <div class="summary" v-else>
+          <div class="summary-row"><span><%= t('utility.account.balance_due') %></span><span class="val">{{ fmt(account.balance_due) }}</span></div>
+          <div class="summary-row"><span>{{ selectedPlan.title }}</span><span class="val">{{ fmt(selectedPlan.price) }}</span></div>
+          <div class="summary-row" v-for="extra in selectedExtras" :key="extra.slug"><span>{{ extra.title }}</span><span class="val">{{ fmt(extra.price) }}</span></div>
+          <div class="summary-row total"><span><%= t('utility.contact.total_before_promo') %></span><span class="val">{{ fmt(switchTotal) }}</span></div>
+        </div>
+
+        <div class="promo-stamp" v-if="action === 'switch' && promoEligible(switchTotal)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><g fill="none"><path stroke="currentColor" stroke-width="1.5" d="M9.781 3.89c.564-.48.846-.72 1.14-.861a2.5 2.5 0 0 1 2.157 0c.295.14.577.38 1.14.861c.225.192.337.287.457.367a2.5 2.5 0 0 0 .908.376c.141.028.288.04.582.064c.739.058 1.108.088 1.416.197a2.5 2.5 0 0 1 1.525 1.524c.109.309.138.678.197 1.416c.023.294.035.441.063.583c.064.324.192.633.376.907c.08.12.176.232.367.457c.48.564.721.846.862 1.14a2.5 2.5 0 0 1 0 2.157c-.14.294-.381.576-.862 1.14a5 5 0 0 0-.367.457a2.5 2.5 0 0 0-.376.907c-.028.142-.04.289-.063.583c-.059.738-.088 1.108-.197 1.416a2.5 2.5 0 0 1-1.525 1.524c-.308.11-.677.139-1.416.197c-.294.024-.44.036-.582.064a2.5 2.5 0 0 0-.908.376a5 5 0 0 0-.456.367c-.564.48-.846.72-1.14.861a2.5 2.5 0 0 1-2.157 0c-.295-.14-.577-.38-1.14-.861a5 5 0 0 0-.457-.367a2.5 2.5 0 0 0-.908-.376a5 5 0 0 0-.582-.064c-.739-.058-1.108-.088-1.416-.197a2.5 2.5 0 0 1-1.525-1.524c-.109-.308-.138-.678-.197-1.416a5 5 0 0 0-.063-.583a2.5 2.5 0 0 0-.376-.907c-.08-.12-.176-.232-.367-.457c-.48-.564-.721-.846-.862-1.14a2.5 2.5 0 0 1 0-2.157c.141-.294.381-.576.862-1.14c.191-.225.287-.337.367-.457a2.5 2.5 0 0 0 .376-.907c.028-.142.04-.289.063-.583c.059-.738.088-1.107.197-1.416A2.5 2.5 0 0 1 6.42 4.894c.308-.109.677-.139 1.416-.197c.294-.024.44-.036.582-.064a2.5 2.5 0 0 0 .908-.376c.12-.08.232-.175.456-.367Z"/><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="m9 15l6-6"/><path fill="currentColor" d="M15.5 14.5a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-5-5a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></g></svg>
+          <%= t('utility.contact.promo_stamp') %>
+        </div>
+
+        <div class="error-banner" v-if="error">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="m14.5 9.5l-5 5m0-5l5 5"/></svg>
+          {{ error }}
+        </div>
+
+        <div class="field">
+          <label><%= t('utility.contact.full_name') %></label>
+          <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="6" r="4"/><path d="M20 17.5c0 2.485 0 4.5-8 4.5s-8-2.015-8-4.5S7.582 13 12 13s8 2.015 8 4.5Z"/></svg>
+          <input type="text" v-model="contact.name" placeholder="<%= t('utility.contact.name_placeholder') %>">
+        </div>
+        <div class="field">
+          <label><%= t('utility.contact.email') %></label>
+          <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12c0-3.771 0-5.657 1.172-6.828S6.229 4 10 4h4c3.771 0 5.657 0 6.828 1.172S22 8.229 22 12s0 5.657-1.172 6.828S17.771 20 14 20h-4c-3.771 0-5.657 0-6.828-1.172S2 15.771 2 12Z"/><path stroke-linecap="round" d="m6 8l2.159 1.8c1.837 1.53 2.755 2.295 3.841 2.295s2.005-.765 3.841-2.296L18 8"/></svg>
+          <input @keyup.enter="confirmBooking" type="email" v-model="contact.email" placeholder="jane@example.com">
+        </div>
+
+        <button class="btn btn-primary" @click="confirmBooking" :disabled="submitting" style="margin-bottom: 0.625rem;">
+          {{ submitting ? t('contact.processing') : t('contact.confirm') }}
+        </button>
+        <button class="btn btn-ghost" @click="view = action === 'pay' ? 'account' : 'switch'">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 12H4m0 0l6-6m-6 6l6 6"/></svg>
+          <%= t('utility.back') %>
+        </button>
+      </div>
+
+      <div v-else key="done" class="done-card">
+        <div class="done-check">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="m8.5 12.5l2 2l5-5"/></svg>
+        </div>
+        <h2><%= t('utility.done.title') %></h2>
+        <p>{{ t('done.receipt', { email: contact.email }) }}</p>
+        <button class="btn btn-primary" @click="startOver">
+          <%= t('utility.done.again') %>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12h16m0 0l-6-6m6 6l-6 6"/></svg>
+        </button>
+      </div>
+
+    </transition>
+  </main>
+
+</div>
+
+<%= erb :_lang_toggle, layout: false %>
+<script src="https://unpkg.com/bolder-checkout@0.1.0/dist/checkout.iife.js"></script>
+<script>
+const I18N = <%= i18n_tree('utility').to_json %>;
+const NUMBER_LOCALE = '<%= number_locale %>';
+
+// t('a.b', { var }) -> string from the server-provided tree.
+const t = (path, vars = {}) => {
+  const s = path.split('.').reduce((n, k) => (n == null ? n : n[k]), I18N);
+  if (typeof s !== 'string') return path;
+  return s.replace(/%\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : ''));
+};
+
+const fmt = (clp) => '$' + clp.toLocaleString(NUMBER_LOCALE);
+
+// Mirrors scenarios/utility.rb's SWITCH10 promo price_range_from/to — this
+// is a client-side preview only (whether the stamp shows); the actual
+// promo is still evaluated and applied by Bolder when the order is created.
+const PROMO_MIN = 20_000;
+const PROMO_MAX = 300_000;
+
+const { createApp } = Vue;
+
+createApp({
+  data() {
+    return {
+      view: 'lookup', // 'lookup' | 'account' | 'switch' | 'contact' | 'done'
+      theme: 'light',
+      accountNumber: '',
+      account: null,
+      catalog: { plans: [], extras: [] },
+      action: null, // 'pay' | 'switch'
+      selectedPlanId: null,
+      selectedExtraIds: [],
+      contact: { name: '', email: '' },
+      error: '',
+      submitting: false,
+      looking: false
+    };
+  },
+  computed: {
+    selectedPlan() {
+      return this.catalog.plans.find(p => p.variant_id === this.selectedPlanId);
+    },
+    selectedExtras() {
+      return this.catalog.extras.filter(e => this.selectedExtraIds.includes(e.variant_id));
+    },
+    switchTotal() {
+      const planPrice = this.selectedPlan ? this.selectedPlan.price : 0;
+      const extrasPrice = this.selectedExtras.reduce((sum, e) => sum + e.price, 0);
+      return this.account.balance_due + planPrice + extrasPrice;
+    },
+    maxPlanSpeed() {
+      return Math.max(...this.catalog.plans.map(p => this.planSpeed(p)), 1);
+    },
+    currentPlanInfo() {
+      return this.catalog.plans.find(p => p.title === this.account.plan) || null;
+    },
+    upgradePlan() {
+      const currentSpeed = this.planSpeed({ title: this.account.plan });
+      const better = this.catalog.plans
+        .filter(p => this.planSpeed(p) > currentSpeed)
+        .sort((a, b) => this.planSpeed(a) - this.planSpeed(b));
+      return better[0] || null;
+    },
+    upgradePriceDelta() {
+      if (!this.upgradePlan) return 0;
+      const currentPrice = this.currentPlanInfo ? this.currentPlanInfo.price : 0;
+      return this.upgradePlan.price - currentPrice;
+    },
+    upgradeSpeedRatio() {
+      if (!this.upgradePlan) return '';
+      const currentSpeed = this.planSpeed({ title: this.account.plan }) || 1;
+      const ratio = this.planSpeed(this.upgradePlan) / currentSpeed;
+      return (Math.round(ratio * 10) / 10).toString().replace(/\.0$/, '');
+    },
+    upgradeUnlocksPromo() {
+      if (!this.upgradePlan) return false;
+      return this.promoEligible(this.account.balance_due + this.upgradePlan.price);
+    },
+    featuredExtra() {
+      const available = this.catalog.extras.filter(e => e.stock > 0);
+      if (!available.length) return null;
+      return available.slice().sort((a, b) => a.stock - b.stock)[0];
+    }
+  },
+  mounted() {
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    this.theme = savedTheme;
+    document.documentElement.setAttribute('data-theme', this.theme);
+  },
+  methods: {
+    fmt,
+    t,
+    toggleTheme() {
+      this.theme = this.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', this.theme);
+      localStorage.setItem('theme', this.theme);
+    },
+    planSpeed(plan) {
+      const m = plan.title.match(/\d+/);
+      return m ? parseInt(m[0], 10) : 0;
+    },
+    planSpeedPct(plan) {
+      return Math.round((this.planSpeed(plan) / this.maxPlanSpeed) * 100);
+    },
+    promoEligible(total) {
+      return total >= PROMO_MIN && total <= PROMO_MAX;
+    },
+    async lookupAccount() {
+      this.error = '';
+      if (!this.accountNumber) {
+        this.error = t('lookup.enter_number');
+        return;
+      }
+      this.looking = true;
+      try {
+        const res = await fetch(`/checkout/utility/accounts/${encodeURIComponent(this.accountNumber)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || t('lookup.not_found'));
+        this.account = data.account;
+        this.catalog = data.catalog;
+        this.view = 'account';
+      } catch (err) {
+        this.error = err.message;
+      } finally {
+        this.looking = false;
+      }
+    },
+    payAsIs() {
+      this.action = 'pay';
+      this.error = '';
+      this.view = 'contact';
+    },
+    startSwitch() {
+      this.action = 'switch';
+      this.error = '';
+      this.view = 'switch';
+    },
+    startUpgrade(plan) {
+      this.action = 'switch';
+      this.error = '';
+      this.selectedPlanId = plan.variant_id;
+      this.view = 'switch';
+    },
+    startExtraOffer(extra) {
+      this.action = 'switch';
+      this.error = '';
+      if (!this.selectedExtraIds.includes(extra.variant_id)) this.selectedExtraIds.push(extra.variant_id);
+      this.view = 'switch';
+    },
+    pickPlan(plan) {
+      this.selectedPlanId = plan.variant_id;
+    },
+    toggleExtra(extra) {
+      if (extra.stock <= 0) return;
+      const idx = this.selectedExtraIds.indexOf(extra.variant_id);
+      if (idx === -1) this.selectedExtraIds.push(extra.variant_id);
+      else this.selectedExtraIds.splice(idx, 1);
+    },
+    confirmSwitch() {
+      if (!this.selectedPlan) {
+        this.error = t('switch.pick_plan');
+        return;
+      }
+      this.error = '';
+      this.view = 'contact';
+    },
+    async confirmBooking() {
+      this.error = '';
+      if (!this.contact.name || !this.contact.email) {
+        this.error = t('contact.required');
+        return;
+      }
+
+      this.submitting = true;
+      try {
+        const body = {
+          account_number: this.account.account_number,
+          action: this.action,
+          contact: this.contact
+        };
+        if (this.action === 'switch') {
+          body.plan_variant_id = this.selectedPlan.variant_id;
+          body.extra_variant_ids = this.selectedExtraIds;
+        }
+
+        const res = await fetch('/checkout/utility/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || t('contact.failed', { status: res.status }));
+
+        // Embedded mode — see tours.erb for full commentary and the hosted
+        // redirect alternative (window.location.href + getLastReturn()).
+        const session = Bolder.checkout.open({
+          checkoutUrl: data.checkout_url,
+          pollUrl: `/checkout/utility/bookings/${data.booking_id}/status`
+        });
+        session.on('success', () => { this.view = 'done'; });
+      } catch (err) {
+        console.error(err);
+        this.error = err.message || t('contact.generic_error');
+      } finally {
+        this.submitting = false;
+      }
+    },
+    startOver() {
+      this.accountNumber = '';
+      this.account = null;
+      this.action = null;
+      this.selectedPlanId = null;
+      this.selectedExtraIds = [];
+      this.contact = { name: '', email: '' };
+      this.error = '';
+      this.view = 'lookup';
+    }
+  }
+}).mount('#app');
+</script>
+</body>
+</html>

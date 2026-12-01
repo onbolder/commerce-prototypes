@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= t('window_configurator.page.title') %></title>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<% if settings.production? %>
+  <%# Compiled bundle -- see checkout/wizards/ (Vite). Run `npm run build`
+      there before deploying if step-wizard3/4.vue or wizard-core.js changed;
+      checkout/public/dist/ is gitignored, not checked in. %>
+  <link rel="stylesheet" href="/checkout/dist/style.css">
+  <script src="/checkout/dist/wizards.js"></script>
+<% else %>
+  <%# Dev: load the .vue/.js sources directly at runtime, no build step. %>
+  <script src="https://unpkg.com/vue3-sfc-loader/dist/vue3-sfc-loader.js"></script>
+<% end %>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+  }
+
+  #wizard-box {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  #wizard-box.shown { opacity: 1; }
+
+  .back-link {
+    position: fixed; top: 20px; left: 20px; z-index: 50;
+    font-size: 13px; color: #6C6A65; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.8); backdrop-filter: blur(4px);
+    padding: 8px 12px; border-radius: 999px;
+  }
+  .back-link:hover { color: #18181B; }
+  .back-link svg { width: 13px; height: 13px; }
+
+  #app { flex: 1; display: flex; flex-direction: column; }
+
+  .success-card {
+    background: white; border-radius: 16px; padding: 40px 36px;
+    max-width: 480px; width: 100%; margin: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); text-align: center;
+  }
+  .success-icon {
+    width: 64px; height: 64px; border-radius: 50%; background: #e8f5e9;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+  }
+  .success-card h2 { font-size: 20px; margin: 0 0 12px; color: #1a1a1a; }
+  .success-card p { font-size: 14px; color: #6e6c74; line-height: 1.6; margin: 0 0 24px; }
+  .btn-primary {
+    height: 44px; border-radius: 10px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #2a4a2f 0%, #1a3a1f 100%);
+    color: white; font-size: 14px; font-weight: 500;
+    text-decoration: none; display: flex; align-items: center; justify-content: center;
+  }
+</style>
+</head>
+<body>
+<%= erb :_lang_toggle, layout: false %>
+
+<div id="wizard-box">
+  <!--<a href="/checkout" class="back-link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 12H4m0 0l6-6m-6 6l6 6"/></svg>
+    Todos los escenarios
+  </a>-->
+
+  <div id="app">
+    <step-wizard4 v-if="!showSuccess" :config="config" @confirm="onWizardConfirm"></step-wizard4>
+
+    <div v-if="showSuccess" class="success-card">
+      <div class="success-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4caf50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h2><%= t('window_configurator.page.success_title') %></h2>
+      <p>{{ resultMessage || <%= t('window_configurator.page.success_default').to_json %> }}</p>
+      <a href="/checkout" class="btn-primary"><%= t('window_configurator.page.back_home') %></a>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/bolder-checkout@0.1.0/dist/checkout.iife.js"></script>
+<script>
+const CONFIG = <%= config.to_json %>;
+const { createApp } = Vue;
+
+<% if settings.production? %>
+  const { StepWizard4 } = window.CheckoutWizards;
+<% else %>
+  const { loadModule } = window['vue3-sfc-loader'];
+  const { defineAsyncComponent } = Vue;
+  const StepWizard4 = defineAsyncComponent(() =>
+    loadModule('/checkout/step-wizard4.vue', {
+      moduleCache: { vue: Vue },
+      async getFile(url) {
+        const res = await fetch(url);
+        if (!res.ok) throw Object.assign(new Error(`${res.statusText} ${url}`), { res });
+        return await res.text();
+      },
+      addStyle(textContent) {
+        document.head.appendChild(Object.assign(document.createElement('style'), { textContent }));
+      }
+    })
+  );
+<% end %>
+
+createApp({
+  components: { StepWizard4 },
+  data() {
+    return { config: CONFIG, quote: null, showSuccess: false, submitting: false, error: '' };
+  },
+  mounted() {
+    setTimeout(() => document.querySelector('#wizard-box').classList.add('shown'), 300);
+  },
+  computed: {
+    resultMessage() {
+      if (!this.quote) return '';
+      const path = (this.config.steps.find(s => s.paths)?.paths || []).find(p => p.id === this.quote.pathId);
+      if (!path?.resultMessage) return '';
+      const fmt = (n) => new Intl.NumberFormat(CONFIG.pricing.locale, { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(n);
+      return path.resultMessage.replace('{{price}}', fmt(this.quote.price || 0));
+    }
+  },
+  methods: {
+    async onWizardConfirm(payload) {
+      this.quote = payload;
+      this.error = '';
+      this.submitting = true;
+      try {
+        const res = await fetch('/checkout/windows/quotes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lang: <%= lang.to_json %>, path: payload.pathId, form_data: payload.answers })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `Error: ${res.status}`);
+
+        if (data.checkout_url && payload.pathId !== 'quote') {
+          const session = Bolder.checkout.open({
+            checkoutUrl: data.checkout_url,
+            pollUrl: `/checkout/windows/quotes/${data.quote_id}/status`
+          });
+          session.on('success', () => { this.showSuccess = true; });
+        } else {
+          this.showSuccess = true;
+        }
+      } catch(err) {
+        console.error(err);
+        this.error = err.message || <%= t('window_configurator.page.error_default').to_json %>;
+      } finally {
+        this.submitting = false;
+      }
+    }
+  }
+}).mount('#app');
+</script>
+</body>
+</html>

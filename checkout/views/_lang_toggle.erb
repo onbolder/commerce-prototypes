@@ -1,0 +1,19 @@
+<%# Shared EN/ES switch; include once per page via erb :_lang_toggle, layout: false %>
+<style>
+  .lang-toggle {
+    position: fixed; right: 16px; bottom: 16px; z-index: 9999;
+    display: inline-flex; overflow: hidden;
+    background: #fff; border: 1px solid rgba(22,21,19,.14); border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(22,21,19,.06), 0 4px 10px -8px rgba(22,21,19,.35);
+    font: 500 12px/1 'IBM Plex Sans', -apple-system, sans-serif;
+  }
+  .lang-toggle a { padding: 8px 12px; color: #161513; text-decoration: none; letter-spacing: .04em; }
+  .lang-toggle a.active { background: #161513; color: #fff; }
+</style>
+<nav class="lang-toggle" aria-label="Language">
+  <% src = request.path.split('/').last %>
+  <% if defined?(SourcePublisher) && SourcePublisher.demo?(src) %><a href="/source/<%= src %>" title="View source" rel="nofollow">&lt;/&gt;</a><% end %>
+  <% CheckoutI18n::LANGS.each do |code| %>
+    <a href="<%= lang_url(code) %>" hreflang="<%= code %>" class="<%= 'active' if code == lang %>"><%= code.upcase %></a>
+  <% end %>
+</nav>

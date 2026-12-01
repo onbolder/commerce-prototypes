@@ -1,0 +1,194 @@
+en:
+  page:
+    title: "Custom prints - Configurator"
+    heading: "Custom prints"
+    all_scenarios: "All scenarios"
+    success_title: "Order confirmed"
+    success_default: "Your order was received. We are starting production right away."
+    back_home: "Back to start"
+    error_default: "Something went wrong."
+  errors:
+    unknown_path: "Unknown path"
+    contact_required: "Name and email are required"
+  order:
+    name: "Print %{size} x %{qty} pcs."
+  labels:
+    back: "Back"
+    continueLabel: "Continue"
+    confirm: "Place order"
+    selectPlaceholder: "Choose an option"
+    stepProgress: "Step {current} of {total}"
+    booleanTrue: "Yes"
+    booleanFalse: "No"
+    totalLabel: "Estimated total"
+    discountLabel: "Quantity discount"
+    includesTitle: "Includes:"
+    startOver: "New order"
+    confirmedTitle: "Order sent"
+    returnLabel: "Back to start"
+  config:
+    title: "Custom prints"
+    base_label: "Print"
+  factors:
+    print_unit: "Print (per unit)"
+    extra_copies: "Additional copies"
+    frame: "Frame"
+    quantity_discount: "Quantity discount"
+  sizes:
+    a4: "A4 (21 × 29.7 cm)"
+    a3: "A3 (29.7 × 42 cm)"
+    a2: "A2 (42 × 59.4 cm)"
+    a1: "A1 (59.4 × 84.1 cm)"
+    a0: "A0 (84.1 × 118.9 cm)"
+    custom: "Custom"
+  mediums:
+    paper: "Photo paper"
+    canvas: "Canvas"
+    foam: "Foam board"
+    acrylic: "Acrylic"
+  finishes:
+    matte: "Matte"
+    gloss: "Gloss"
+    satin: "Satin"
+  frames:
+    none: "No frame"
+    basic: "Basic black frame"
+    wood: "Natural wood frame"
+    premium: "Premium float frame"
+  steps:
+    size:
+      title: "Size"
+      description: "What size do you need?"
+      format: "Format"
+      custom_width: "Width (cm)"
+      custom_width_placeholder: "e.g. 50"
+      custom_height: "Height (cm)"
+      custom_height_placeholder: "e.g. 70"
+    medium:
+      title: "Material"
+      description: "Choose the medium and finish"
+      medium: "Print medium"
+      finish: "Finish"
+    options:
+      title: "Quantity and frame"
+      description: "How many, and with which frame?"
+      quantity: "Quantity"
+      frame: "Frame"
+    summary:
+      title: "Order"
+      description: "Review and confirm"
+      name: "Full name"
+      name_placeholder: "Your name"
+      email: "Email"
+      email_placeholder: "you@email.com"
+      includes: ["High-quality printing", "Selected finish", "Protective packaging", "Shipping across Chile"]
+      rows_label: "Order details"
+      rows:
+        size: "Size"
+        medium: "Material"
+        finish: "Finish"
+        frame: "Frame"
+        quantity: "Quantity"
+      paths_label: "How would you like to pay?"
+      paths:
+        full:
+          label: "Pay now"
+          description: "Full payment. Your order goes into production right away."
+          result: "Payment of {{price}} confirmed. Your order will be ready in 3 to 5 business days."
+es:
+  page:
+    title: "Impresiones a medida — Configurador"
+    heading: "Impresiones a medida"
+    all_scenarios: "Todos los escenarios"
+    success_title: "Pedido confirmado"
+    success_default: "Tu pedido fue recibido. Comenzamos la producción de inmediato."
+    back_home: "Volver al inicio"
+    error_default: "Algo salió mal."
+  errors:
+    unknown_path: "Opción desconocida"
+    contact_required: "Nombre y correo son obligatorios"
+  order:
+    name: "Impresión %{size} × %{qty} uds."
+  labels:
+    back: "Atrás"
+    continueLabel: "Continuar"
+    confirm: "Hacer pedido"
+    selectPlaceholder: "Elige una opción"
+    stepProgress: "Paso {current} de {total}"
+    booleanTrue: "Sí"
+    booleanFalse: "No"
+    totalLabel: "Total estimado"
+    discountLabel: "Descuento por cantidad"
+    includesTitle: "Incluye:"
+    startOver: "Nuevo pedido"
+    confirmedTitle: "Pedido enviado"
+    returnLabel: "Volver al inicio"
+  config:
+    title: "Impresiones a medida"
+    base_label: "Impresión"
+  factors:
+    print_unit: "Impresión (por unidad)"
+    extra_copies: "Copias adicionales"
+    frame: "Marco"
+    quantity_discount: "Descuento por cantidad"
+  sizes:
+    a4: "A4 (21 × 29.7 cm)"
+    a3: "A3 (29.7 × 42 cm)"
+    a2: "A2 (42 × 59.4 cm)"
+    a1: "A1 (59.4 × 84.1 cm)"
+    a0: "A0 (84.1 × 118.9 cm)"
+    custom: "Personalizado"
+  mediums:
+    paper: "Papel fotográfico"
+    canvas: "Canvas"
+    foam: "Foam board"
+    acrylic: "Acrílico"
+  finishes:
+    matte: "Matte"
+    gloss: "Gloss"
+    satin: "Satinado"
+  frames:
+    none: "Sin marco"
+    basic: "Marco basic negro"
+    wood: "Marco madera natural"
+    premium: "Marco premium float"
+  steps:
+    size:
+      title: "Tamaño"
+      description: "¿Qué tamaño necesitas?"
+      format: "Formato"
+      custom_width: "Ancho (cm)"
+      custom_width_placeholder: "Ej: 50"
+      custom_height: "Alto (cm)"
+      custom_height_placeholder: "Ej: 70"
+    medium:
+      title: "Material"
+      description: "Elige el soporte y acabado"
+      medium: "Soporte de impresión"
+      finish: "Acabado"
+    options:
+      title: "Cantidad y marco"
+      description: "¿Cuántas unidades y con qué marco?"
+      quantity: "Cantidad"
+      frame: "Marco"
+    summary:
+      title: "Pedido"
+      description: "Revisa y confirma"
+      name: "Nombre completo"
+      name_placeholder: "Tu nombre"
+      email: "Correo electrónico"
+      email_placeholder: "tu@email.com"
+      includes: ["Impresión de alta calidad", "Terminación seleccionada", "Empaque protector", "Envío a todo Chile"]
+      rows_label: "Detalle del pedido"
+      rows:
+        size: "Tamaño"
+        medium: "Material"
+        finish: "Acabado"
+        frame: "Marco"
+        quantity: "Cantidad"
+      paths_label: "¿Cómo quieres pagar?"
+      paths:
+        full:
+          label: "Pagar ahora"
+          description: "Pago completo. Tu pedido entra a producción de inmediato."
+          result: "Pago de {{price}} confirmado. Tu pedido estará listo en 3 a 5 días hábiles."

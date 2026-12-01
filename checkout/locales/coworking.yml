@@ -1,0 +1,108 @@
+en:
+  title: Nomad Desk — Book your spot
+  all_scenarios: All scenarios
+  toggle_theme: Toggle dark mode
+  hero:
+    eyebrow: Nomad Desk · Coworking
+    title_line1: One badge for today.
+    title_line2: One for every day.
+    sub: A day pass draws from real stock. A membership is a real recurring Bolder subscription. Pick either, or both.
+  pick:
+    title: Choose your access
+    extras_title: Extras
+    continue: Continue
+  day:
+    tag: Single visit
+    name: Day pass
+    per_day: " / day"
+    desks_left: "%{n} desks left today"
+    sold_out: Sold out today
+  member:
+    tag: Unlimited access
+    name: Membership
+    per_month: " / month"
+    bills: Bills monthly, real Bolder subscription
+    unavailable: Not available yet
+  extras:
+    sold_out: Sold out
+    left: "%{n} left"
+    locker-rental: Locker rental
+    standing-desk-upgrade: Standing desk upgrade
+  contact:
+    title: Your details
+    hint: We just need a name and email to create your booking.
+    total: Total
+    full_name: Full name
+    name_placeholder: Jane Developer
+    email: Email address
+    email_placeholder: jane@example.com
+    creating: Creating your booking…
+    confirm: Confirm booking
+    back: Back
+  done:
+    title: Booking confirmed!
+    sent: A confirmation email is on its way to %{email}.
+    again: Book another spot
+  errors:
+    pick_plan: Pick a plan first.
+    name_email_required: Name and email are required.
+    failed: "Booking failed: %{status}"
+    generic: Something went wrong creating your booking.
+    monthly_unavailable: Monthly membership is not available yet
+    unknown_plan: Unknown plan
+    unknown_booking: Unknown booking
+    api_unreachable: "Could not reach Bolder's API: %{message}"
+es:
+  title: Nomad Desk — Reserva tu lugar
+  all_scenarios: Todos los escenarios
+  toggle_theme: Cambiar modo oscuro
+  hero:
+    eyebrow: Nomad Desk · Coworking
+    title_line1: Una credencial para hoy.
+    title_line2: Otra para todos los días.
+    sub: El pase diario descuenta de stock real. La membresía es una suscripción recurrente real de Bolder. Elige una, o ambas.
+  pick:
+    title: Elige tu acceso
+    extras_title: Extras
+    continue: Continuar
+  day:
+    tag: Una sola visita
+    name: Pase diario
+    per_day: " / día"
+    desks_left: "%{n} puestos disponibles hoy"
+    sold_out: Agotado por hoy
+  member:
+    tag: Acceso ilimitado
+    name: Membresía
+    per_month: " / mes"
+    bills: Cobro mensual, suscripción real de Bolder
+    unavailable: Aún no disponible
+  extras:
+    sold_out: Agotado
+    left: "%{n} disponibles"
+    locker-rental: Arriendo de locker
+    standing-desk-upgrade: Upgrade a escritorio de pie
+  contact:
+    title: Tus datos
+    hint: Solo necesitamos un nombre y un correo para crear tu reserva.
+    total: Total
+    full_name: Nombre completo
+    name_placeholder: Juana Desarrolladora
+    email: Correo electrónico
+    email_placeholder: juana@ejemplo.com
+    creating: Creando tu reserva…
+    confirm: Confirmar reserva
+    back: Atrás
+  done:
+    title: "¡Reserva confirmada!"
+    sent: Te enviaremos un correo de confirmación a %{email}.
+    again: Reservar otro lugar
+  errors:
+    pick_plan: Primero elige un plan.
+    name_email_required: El nombre y el correo son obligatorios.
+    failed: "La reserva falló: %{status}"
+    generic: Algo salió mal al crear tu reserva.
+    monthly_unavailable: La membresía mensual aún no está disponible
+    unknown_plan: Plan desconocido
+    unknown_booking: Reserva desconocida
+    api_unreachable: "No se pudo conectar con la API de Bolder: %{message}"

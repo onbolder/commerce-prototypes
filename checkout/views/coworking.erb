@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= t('coworking.title') %></title>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --bg: #f0ede4;
+    --bg-line: #e3ddcc;
+    --card: #fbfaf6;
+    --ink: #181511;
+    --ink-soft: #2e2a23;
+    --muted: #6b6354;
+    --faint: #9a9180;
+    --line: #ddd6c7;
+    --line-strong: #c7bda7;
+    --day: #d7481d;
+    --day-soft: #fbe7dd;
+    --member: #2a5a6b;
+    --member-soft: #e1eaec;
+    --ok: #3f7a4f;
+    --ok-soft: #e3eee5;
+    --error: #b3261e;
+    --error-bg: #fdecea;
+    --shadow-sm: 0 1px 2px rgba(24,21,17,0.05);
+    --shadow-lg: 0 14px 32px rgba(24,21,17,0.14);
+  }
+
+  :root {
+    --bg: #15130f;
+    --bg-line: #1d1a14;
+    --card: #1e1b16;
+    --ink: #f3efe6;
+    --ink-soft: #d8d2c4;
+    --muted: #9b9282;
+    --faint: #6b6354;
+    --line: #2c2820;
+    --line-strong: #3c3729;
+    --day: #ec6536;
+    --day-soft: #2a190f;
+    --member: #5b9bb0;
+    --member-soft: #16242a;
+    --ok: #5fae74;
+    --ok-soft: #16241a;
+    --error: #f0867f;
+    --error-bg: #2a1513;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+    --shadow-lg: 0 14px 32px rgba(0,0,0,0.55);
+  }
+
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; transition: background-color .3s ease; }
+  body {
+    margin: 0;
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--bg-line) 70%, transparent) 0, color-mix(in srgb, var(--bg-line) 70%, transparent) 1px, transparent 1px, transparent 1.75rem),
+                       repeating-linear-gradient(90deg, color-mix(in srgb, var(--bg-line) 70%, transparent) 0, color-mix(in srgb, var(--bg-line) 70%, transparent) 1px, transparent 1px, transparent 1.75rem);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.55;
+    transition: background-color .3s ease, color .3s ease;
+  }
+  button { font-family: inherit; color: inherit; }
+  svg { display: block; }
+
+  .container { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* header */
+  header.site {
+    display: none;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(160%) blur(12px);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .site-inner { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+  .logo { font-weight: 600; font-size: 0.9375rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.625rem; font-family: 'Syne', sans-serif; }
+  .logo-mark {
+    width: 1.625rem; height: 1.625rem;
+    background: var(--ink); color: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8125rem; font-weight: 600;
+    border-radius: 0.4375rem; letter-spacing: 0;
+    font-family: 'Syne', sans-serif;
+  }
+  .header-actions { display: flex; align-items: center; gap: 1.25rem; }
+  .back-link { font-size: 0.8125rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.375rem; }
+  .back-link:hover { color: var(--ink); }
+  .back-link svg { width: 0.8125rem; height: 0.8125rem; }
+  .theme-toggle {
+    width: 2.25rem; height: 2.25rem; border-radius: 0.5rem; border: 1px solid var(--line);
+    background: var(--card); display: flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: border-color .2s;
+  }
+  .theme-toggle:hover { border-color: var(--line-strong); }
+  .theme-toggle svg { width: 1rem; height: 1rem; }
+
+  /* hero */
+  .hero { padding: 4.5rem 0 3rem; text-align: center; background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 30%, transparent) 0%, var(--bg) 100%), url('/checkout/images/heroes/coworking.svg') center top / cover no-repeat; }
+  .eyebrow { font-size: 0.75rem; color: var(--day); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.875rem; font-weight: 600; font-family: 'IBM Plex Mono', monospace; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(1.875rem, 4.6vw, 2.625rem); line-height: 1.06; margin: 0; letter-spacing: -0.03em; font-weight: 600; }
+  .hero p { font-size: 0.9375rem; color: var(--muted); margin: 1rem auto 0; max-width: 28rem; font-weight: 400; }
+
+  .main { padding-bottom: 5rem; }
+
+  .section-head { margin-bottom: 1.25rem; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+
+  /* badges (plan picker) */
+  .badge-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.75rem; }
+  @media (max-width: 34rem) { .badge-row { grid-template-columns: 1fr; } }
+
+  @keyframes badge-snap {
+    0% { transform: scale(.95) rotate(-1deg); }
+    55% { transform: scale(1.015) rotate(.4deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+
+  .badge {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    padding: 1.75rem 1.25rem 1.25rem;
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s, opacity .2s;
+  }
+  .badge::before {
+    content: '';
+    position: absolute; top: 0.6875rem; left: 50%; transform: translateX(-50%);
+    width: 1.625rem; height: 0.5rem; border-radius: 999px;
+    background: var(--bg); border: 1px solid var(--line);
+  }
+  .badge.disabled { cursor: not-allowed; opacity: 0.5; }
+  .badge.selected { animation: badge-snap .35s cubic-bezier(.2,.8,.2,1); box-shadow: var(--shadow-lg); }
+  .badge--day.selected { border-color: var(--day); }
+  .badge--member.selected { border-color: var(--member); }
+
+  .badge-icon {
+    width: 2.25rem; height: 2.25rem; border-radius: 0.5rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 0.875rem;
+  }
+  .badge-icon svg { width: 1.125rem; height: 1.125rem; }
+  .badge--day .badge-icon { background: var(--day-soft); color: var(--day); }
+  .badge--member .badge-icon { background: var(--member-soft); color: var(--member); }
+
+  .badge-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .badge-name { font-family: 'Syne', sans-serif; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; margin: 0.375rem 0 0.625rem; }
+  .badge-price { font-family: 'IBM Plex Mono', monospace; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .badge-price small { font-size: 0.75rem; font-weight: 400; color: var(--muted); font-family: 'IBM Plex Sans', sans-serif; }
+
+  .badge-foot {
+    margin-top: 1rem; padding-top: 0.875rem;
+    border-top: 1px dashed var(--line-strong);
+  }
+  .renews-chip {
+    display: inline-flex; align-items: center; gap: 0.3125rem;
+    font-size: 0.6875rem; font-weight: 500; color: var(--member);
+    background: var(--member-soft); padding: 0.25rem 0.5625rem; border-radius: 999px;
+  }
+  .renews-chip svg { width: 0.6875rem; height: 0.6875rem; }
+
+  /* occupancy ticks */
+  .occupancy { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
+  .occ-tick { width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: var(--line); transition: background-color .3s ease, transform .3s ease; transform: scale(0.4); }
+  .occ-tick.filled { background: var(--day); transform: scale(1); }
+  .occ-tick.low { background: var(--error); }
+  .occupancy-label { font-size: 0.75rem; color: var(--muted); margin-left: 0.25rem; }
+  .occupancy-label.low { color: var(--error); }
+  .occupancy-label.sold { color: var(--faint); }
+
+  /* extras */
+  .extras-card { margin-bottom: 1.75rem; }
+  .extra-list { display: flex; flex-direction: column; gap: 0.625rem; }
+  .extra {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.875rem 1rem; border: 1px solid var(--line); border-radius: 0.75rem;
+    cursor: pointer; transition: border-color .2s, background-color .2s; background: var(--card);
+  }
+  .extra:hover { border-color: var(--line-strong); }
+  .extra.checked { border-color: var(--ink); }
+  .extra.sold-out { cursor: not-allowed; opacity: 0.5; }
+  .extra-icon { width: 1.875rem; height: 1.875rem; border-radius: 0.5rem; background: var(--bg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--muted); }
+  .extra-icon svg { width: 1rem; height: 1rem; }
+  .extra-box {
+    width: 1.125rem; height: 1.125rem; border-radius: 0.3125rem;
+    border: 1.5px solid var(--line-strong); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .15s; color: var(--bg);
+  }
+  .extra.checked .extra-box { background: var(--ink); border-color: var(--ink); }
+  .extra-box svg { width: 0.625rem; height: 0.625rem; opacity: 0; transition: opacity .15s; }
+  .extra.checked .extra-box svg { opacity: 1; }
+  .extra-body { flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; }
+  .extra-name { font-size: 0.875rem; font-weight: 500; }
+  .extra-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.125rem; }
+  .extra-price { font-family: 'IBM Plex Mono', monospace; font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
+  .extra-stock { font-size: 0.6875rem; color: var(--muted); }
+  .extra-stock.sold { color: var(--error); }
+
+  /* contact card */
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 1rem;
+    padding: 1.75rem 1.5rem; max-width: 26rem; margin: 0 auto;
+    box-shadow: var(--shadow-sm);
+  }
+  .card h2 { font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 0.25rem; }
+  .card .hint { color: var(--muted); font-size: 0.8125rem; margin: 0 0 1.25rem; }
+
+  .order-recap { background: var(--bg); border-radius: 0.75rem; padding: 0.875rem 1rem; margin-bottom: 1.25rem; }
+  .recap-row { display: flex; justify-content: space-between; font-size: 0.8125rem; padding: 0.25rem 0; color: var(--ink-soft); }
+  .recap-row.total { font-weight: 600; border-top: 1px dashed var(--line-strong); margin-top: 0.375rem; padding-top: 0.5rem; color: var(--ink); }
+  .recap-row .val { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+
+  .field { position: relative; margin-bottom: 1rem; }
+  .field-icon { position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%); color: var(--faint); width: 0.9375rem; height: 0.9375rem; }
+  .field label {
+    position: absolute; top: -0.5rem; left: 0.6875rem;
+    background: var(--card); padding: 0 0.4375rem;
+    font-size: 0.6875rem; color: var(--muted); font-weight: 400; z-index: 1;
+  }
+  .field input {
+    width: 100%; padding: 0.8125rem 0.875rem 0.8125rem 2.125rem;
+    border: 1px solid var(--line); border-radius: 0.625rem;
+    font-family: inherit; font-size: 0.875rem; color: var(--ink);
+    background: var(--card); transition: border-color .15s, box-shadow .15s; outline: none;
+  }
+  .field input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 7%, transparent); }
+  .field input::placeholder { color: var(--faint); }
+
+  .error-banner { background: var(--error-bg); color: var(--error); padding: 0.75rem 1rem; border-radius: 0.625rem; font-size: 0.8125rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .error-banner svg { width: 0.9375rem; height: 0.9375rem; flex-shrink: 0; }
+
+  .btn {
+    padding: 0.875rem 1.5rem; border-radius: 0.625rem; cursor: pointer;
+    font-size: 0.875rem; font-weight: 500; letter-spacing: -0.005em;
+    transition: opacity .2s, transform .2s, box-shadow .2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    border: 1px solid transparent; width: 100%;
+  }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn-primary:hover:not(:disabled) { opacity: 0.85; transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+  .btn-primary:disabled { background: var(--line-strong); color: var(--faint); cursor: not-allowed; }
+  .btn-ghost { background: transparent; color: var(--muted); }
+  .btn-ghost:hover { color: var(--ink); }
+
+  /* done */
+  .done-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 1rem;
+    padding: 3rem 1.5rem; text-align: center; max-width: 26rem; margin: 2rem auto 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .done-check {
+    width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--ok-soft);
+    color: var(--ok); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem;
+  }
+  .done-check svg { width: 1.625rem; height: 1.625rem; }
+  .done-card h2 { font-family: 'Syne', sans-serif; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 0.5rem; }
+  .done-card p { font-size: 0.875rem; color: var(--muted); margin: 0 0 1.75rem; }
+
+  /* transitions */
+  .view-enter-active, .view-leave-active { transition: opacity .3s cubic-bezier(.2,.7,.3,1), transform .3s cubic-bezier(.2,.7,.3,1); }
+  .view-enter-from { opacity: 0; transform: translateY(12px); }
+  .view-leave-to { opacity: 0; transform: translateY(-12px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<%= erb :_lang_toggle, layout: false %>
+
+<div id="app">
+
+  <header class="site">
+    <div class="container site-inner">
+      <div class="logo">
+        <div class="logo-mark">N</div>
+        NOMAD DESK
+      </div>
+      <div class="header-actions">
+        <a href="/" class="back-link">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 12H4m0 0l6-6m-6 6l6 6"/></svg>
+          <%= t('coworking.all_scenarios') %>
+        </a>
+        <button class="theme-toggle" @click="toggleTheme" aria-label="<%= t('coworking.toggle_theme') %>">
+          <svg v-if="theme === 'dark'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="6"/><path stroke-linecap="round" d="M12 2v1m0 18v1m10-10h-1M3 12H2m17.07-7.07l-.392.393M5.322 18.678l-.393.393m14.141-.001l-.392-.393M5.322 5.322l-.393-.393"/></svg>
+          <svg v-else width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="m21.067 11.857l-.642-.388zm-8.924-8.924l-.388-.642zM21.25 12A9.25 9.25 0 0 1 12 21.25v1.5c5.937 0 10.75-4.813 10.75-10.75zM12 21.25A9.25 9.25 0 0 1 2.75 12h-1.5c0 5.937 4.813 10.75 10.75 10.75zM2.75 12A9.25 9.25 0 0 1 12 2.75v-1.5C6.063 1.25 1.25 6.063 1.25 12zm12.75 2.25A5.75 5.75 0 0 1 9.75 8.5h-1.5a7.25 7.25 0 0 0 7.25 7.25zm4.925-2.781A5.75 5.75 0 0 1 15.5 14.25v1.5a7.25 7.25 0 0 0 6.21-3.505zM9.75 8.5a5.75 5.75 0 0 1 2.781-4.925l-.776-1.284A7.25 7.25 0 0 0 8.25 8.5zM12 2.75a.38.38 0 0 1-.268-.118a.3.3 0 0 1-.082-.155c-.004-.031-.002-.121.105-.186l.776 1.284c.503-.304.665-.861.606-1.299c-.062-.455-.42-1.026-1.137-1.026zm9.71 9.495c-.066.107-.156.109-.187.105a.3.3 0 0 1-.155-.082a.38.38 0 0 1-.118-.268h1.5c0-.717-.571-1.075-1.026-1.137c-.438-.059-.995.103-1.299.606z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow"><%= t('coworking.hero.eyebrow') %></div>
+      <h1><%= t('coworking.hero.title_line1') %><br><%= t('coworking.hero.title_line2') %></h1>
+      <p><%= t('coworking.hero.sub') %></p>
+    </div>
+  </section>
+
+  <main class="main container">
+    <transition name="view" mode="out-in">
+
+      <div v-if="view === 'pick'" key="pick">
+        <div class="section-head">
+          <h2 class="section-title"><%= t('coworking.pick.title') %></h2>
+        </div>
+
+        <div class="badge-row">
+          <div class="badge badge--day" :class="{ selected: selectedPlan === 'day', disabled: dayPass.stock <= 0 }" @click="pickPlan('day')">
+            <div class="badge-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12c0 3.771 0 7.657 1.318 8.828C5.636 22 7.758 22 12 22s6.364 0 7.682-1.172S21 15.771 21 12"/><path d="m14.66 14.202l6.008-1.802c.595-.179.893-.268 1.082-.482a1 1 0 0 0 .1-.134c.15-.243.15-.553.15-1.175c0-2.45 0-3.675-.673-4.502a3 3 0 0 0-.434-.434C20.066 5 18.841 5 16.391 5H7.61c-2.45 0-3.675 0-4.502.673q-.24.195-.434.434C2 6.934 2 8.159 2 10.609c0 .622 0 .932.15 1.175q.045.07.1.134c.19.214.487.303 1.082.482l6.008 1.802M6.5 5c.823-.02 1.66-.545 1.94-1.32l.035-.103L8.5 3.5c.042-.127.064-.19.086-.246a2 2 0 0 1 1.735-1.25C10.38 2 10.448 2 10.58 2h2.838c.133 0 .2 0 .26.004a2 2 0 0 1 1.735 1.25c.023.056.044.12.086.246l.026.077c.018.053.026.08.035.103c.28.775 1.116 1.3 1.939 1.32" stroke-linecap="round"/></svg>
+            </div>
+            <div class="badge-tag"><%= t('coworking.day.tag') %></div>
+            <div class="badge-name"><%= t('coworking.day.name') %></div>
+            <div class="badge-price">{{ fmt(dayPass.price) }}<small>{{ tr('day.per_day') }}</small></div>
+            <div class="badge-foot">
+              <div class="occupancy" v-if="dayPass.stock > 0">
+                <span v-for="(t, i) in occupancyTicks" :key="i" class="occ-tick" :class="{ filled: t, low: dayPass.stock <= 3 }"></span>
+                <span class="occupancy-label" :class="{ low: dayPass.stock <= 3 }">{{ tr('day.desks_left', { n: dayPass.stock }) }}</span>
+              </div>
+              <div class="occupancy-label sold" v-else><%= t('coworking.day.sold_out') %></div>
+            </div>
+          </div>
+
+          <div class="badge badge--member" :class="{ selected: selectedPlan === 'monthly', disabled: !membership.available }" @click="pickPlan('monthly')">
+            <div class="badge-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 16c0-2.828 0-4.243.879-5.121C3.757 10 5.172 10 8 10h8c2.828 0 4.243 0 5.121.879C22 11.757 22 13.172 22 16s0 4.243-.879 5.121C20.243 22 18.828 22 16 22H8c-2.828 0-4.243 0-5.121-.879C2 20.243 2 18.828 2 16Z"/><circle cx="12" cy="16" r="2"/><path stroke-linecap="round" d="M6 10V8a6 6 0 1 1 12 0v2"/></svg>
+            </div>
+            <div class="badge-tag"><%= t('coworking.member.tag') %></div>
+            <div class="badge-name"><%= t('coworking.member.name') %></div>
+            <div class="badge-price">{{ fmt(membership.price) }}<small>{{ tr('member.per_month') }}</small></div>
+            <div class="badge-foot">
+              <span class="renews-chip" v-if="membership.available">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 19.75a.75.75 0 0 0 0-1.5zM11 5v.75a.75.75 0 0 0 .53-1.28zM9.53 2.47a.75.75 0 0 0-1.06 1.06zM9.5 18.25H9v1.5h.5zM9 5.75h2v-1.5H9zm2.53-1.28l-2-2l-1.06 1.06l2 2zM1.25 12A7.75 7.75 0 0 0 9 19.75v-1.5A6.25 6.25 0 0 1 2.75 12zm1.5 0A6.25 6.25 0 0 1 9 5.75v-1.5A7.75 7.75 0 0 0 1.25 12zM13 19v-.75a.75.75 0 0 0-.53 1.28zm1.47 2.53a.75.75 0 1 0 1.06-1.06zm.03-17.28a.75.75 0 0 0 0 1.5zm.5 14h-2v1.5h2zm-2.53 1.28l2 2l1.06-1.06l-2-2zM14.5 5.75h.5v-1.5h-.5zM21.25 12A6.25 6.25 0 0 1 15 18.25v1.5A7.75 7.75 0 0 0 22.75 12zm1.5 0A7.75 7.75 0 0 0 15 4.25v1.5A6.25 6.25 0 0 1 21.25 12z"/></svg>
+                <%= t('coworking.member.bills') %>
+              </span>
+              <span class="occupancy-label sold" v-else><%= t('coworking.member.unavailable') %></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="extras-card">
+          <div class="section-head"><h2 class="section-title"><%= t('coworking.pick.extras_title') %></h2></div>
+          <div class="extra-list">
+            <div v-for="extra in extras" :key="extra.slug" class="extra" :class="{ checked: selectedExtraIds.includes(extra.variant_id), 'sold-out': extra.stock <= 0 }" @click="toggleExtra(extra)">
+              <div class="extra-icon">
+                <svg v-if="extra.slug === 'locker-rental'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="m15.578 3.382l2 1.05c2.151 1.129 3.227 1.693 3.825 2.708C22 8.154 22 9.417 22 11.942v.117c0 2.524 0 3.787-.597 4.801c-.598 1.015-1.674 1.58-3.825 2.709l-2 1.049C13.822 21.539 12.944 22 12 22s-1.822-.46-3.578-1.382l-2-1.05c-2.151-1.129-3.227-1.693-3.825-2.708C2 15.846 2 14.583 2 12.06v-.117c0-2.525 0-3.788.597-4.802c.598-1.015 1.674-1.58 3.825-2.708l2-1.05C10.178 2.461 11.056 2 12 2s1.822.46 3.578 1.382ZM21 7.5L12 12m0 0L3 7.5m9 4.5v9.5"/></svg>
+                <svg v-else width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10c0-3.771 0-5.657 1.172-6.828S6.229 2 10 2h4c3.771 0 5.657 0 6.828 1.172S22 6.229 22 10v1c0 2.828 0 4.243-.879 5.121C20.243 17 18.828 17 16 17H8c-2.828 0-4.243 0-5.121-.879C2 15.243 2 13.828 2 11z"/><path stroke-linecap="round" d="M16 22H8m4-5v5m10-9H2"/></svg>
+              </div>
+              <div class="extra-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+              </div>
+              <div class="extra-body">
+                <span class="extra-name">{{ extraTitle(extra) }}</span>
+                <div class="extra-meta">
+                  <span class="extra-price">{{ extra.stock <= 0 ? tr('extras.sold_out') : '+' + fmt(extra.price) }}</span>
+                  <span class="extra-stock" :class="{ sold: extra.stock <= 3 && extra.stock > 0 }" v-if="extra.stock > 0 && extra.stock <= 5">{{ tr('extras.left', { n: extra.stock }) }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="error-banner" v-if="error">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="m14.5 9.5l-5 5m0-5l5 5"/></svg>
+          {{ error }}
+        </div>
+
+        <button class="btn btn-primary" @click="goToContact">
+          <%= t('coworking.pick.continue') %>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12h16m0 0l-6-6m6 6l-6 6"/></svg>
+        </button>
+      </div>
+
+      <div v-else-if="view === 'contact'" key="contact" class="card">
+        <h2><%= t('coworking.contact.title') %></h2>
+        <p class="hint"><%= t('coworking.contact.hint') %></p>
+
+        <div class="order-recap">
+          <div class="recap-row"><span>{{ selectedPlan === 'day' ? tr('day.name') : tr('member.name') }}</span><span class="val">{{ fmt(planPrice) }}</span></div>
+          <div class="recap-row" v-for="extra in selectedExtras" :key="extra.slug"><span>{{ extraTitle(extra) }}</span><span class="val">{{ fmt(extra.price) }}</span></div>
+          <div class="recap-row total"><span><%= t('coworking.contact.total') %></span><span class="val">{{ fmt(total) }}</span></div>
+        </div>
+
+        <div class="error-banner" v-if="error">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="m14.5 9.5l-5 5m0-5l5 5"/></svg>
+          {{ error }}
+        </div>
+
+        <div class="field">
+          <label><%= t('coworking.contact.full_name') %></label>
+          <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="6" r="4"/><path d="M20 17.5c0 2.485 0 4.5-8 4.5s-8-2.015-8-4.5S7.582 13 12 13s8 2.015 8 4.5Z"/></svg>
+          <input type="text" v-model="contact.name" placeholder="<%= t('coworking.contact.name_placeholder') %>">
+        </div>
+        <div class="field">
+          <label><%= t('coworking.contact.email') %></label>
+          <svg class="field-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12c0-3.771 0-5.657 1.172-6.828S6.229 4 10 4h4c3.771 0 5.657 0 6.828 1.172S22 8.229 22 12s0 5.657-1.172 6.828S17.771 20 14 20h-4c-3.771 0-5.657 0-6.828-1.172S2 15.771 2 12Z"/><path stroke-linecap="round" d="m6 8l2.159 1.8c1.837 1.53 2.755 2.295 3.841 2.295s2.005-.765 3.841-2.296L18 8"/></svg>
+          <input @keyup.enter="confirmBooking" type="email" v-model="contact.email" placeholder="<%= t('coworking.contact.email_placeholder') %>">
+        </div>
+
+        <button class="btn btn-primary" @click="confirmBooking" :disabled="submitting" style="margin-bottom: 0.625rem;">
+          {{ submitting ? tr('contact.creating') : tr('contact.confirm') }}
+        </button>
+        <button class="btn btn-ghost" @click="backToPick">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 12H4m0 0l6-6m-6 6l6 6"/></svg>
+          <%= t('coworking.contact.back') %>
+        </button>
+      </div>
+
+      <div v-else key="done" class="done-card">
+        <div class="done-check">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="m8.5 12.5l2 2l5-5"/></svg>
+        </div>
+        <h2><%= t('coworking.done.title') %></h2>
+        <p>{{ tr('done.sent', { email: contact.email }) }}</p>
+        <button class="btn btn-primary" @click="startOver">
+          <%= t('coworking.done.again') %>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M4 12h16m0 0l-6-6m6 6l-6 6"/></svg>
+        </button>
+      </div>
+
+    </transition>
+  </main>
+
+</div>
+
+<script src="https://unpkg.com/bolder-checkout@0.1.0/dist/checkout.iife.js"></script>
+<script>
+const DAY_PASS = <%= day_pass.to_json %>;
+const MEMBERSHIP = <%= membership.to_json %>;
+const EXTRAS = <%= extras.to_json %>;
+const I18N = <%= i18n_tree('coworking').to_json %>;
+const NUMBER_LOCALE = '<%= number_locale %>';
+const tr = (path, vars = {}) => {
+  let s = path.split('.').reduce((n, k) => (n == null ? n : n[k]), I18N);
+  if (typeof s !== 'string') return path;
+  for (const k in vars) s = s.split('%{' + k + '}').join(vars[k]);
+  return s;
+};
+const fmt = (clp) => '$' + clp.toLocaleString(NUMBER_LOCALE);
+
+const { createApp } = Vue;
+
+createApp({
+  data() {
+    return {
+      view: 'pick', // 'pick' | 'contact' | 'done'
+      theme: 'light',
+      dayPass: DAY_PASS,
+      membership: MEMBERSHIP,
+      extras: EXTRAS,
+      selectedPlan: null, // 'day' | 'monthly'
+      selectedExtraIds: [],
+      contact: { name: '', email: '' },
+      error: '',
+      submitting: false
+    };
+  },
+  computed: {
+    occupancyTicks() {
+      const total = Math.min(this.dayPass.stock, 12);
+      return Array.from({ length: Math.max(total, 1) }, (_, i) => i < this.dayPass.stock);
+    },
+    selectedExtras() {
+      return this.extras.filter(e => this.selectedExtraIds.includes(e.variant_id));
+    },
+    planPrice() {
+      if (this.selectedPlan === 'day') return this.dayPass.price;
+      if (this.selectedPlan === 'monthly') return this.membership.price;
+      return 0;
+    },
+    total() {
+      return this.planPrice + this.selectedExtras.reduce((sum, e) => sum + e.price, 0);
+    }
+  },
+  mounted() {
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    this.theme = savedTheme;
+    document.documentElement.setAttribute('data-theme', this.theme);
+  },
+  methods: {
+    fmt,
+    tr,
+    extraTitle(extra) {
+      return I18N.extras[extra.slug] || extra.title;
+    },
+    toggleTheme() {
+      this.theme = this.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', this.theme);
+      localStorage.setItem('theme', this.theme);
+    },
+    pickPlan(plan) {
+      if (plan === 'day' && this.dayPass.stock <= 0) return;
+      if (plan === 'monthly' && !this.membership.available) return;
+      this.selectedPlan = plan;
+    },
+    toggleExtra(extra) {
+      if (extra.stock <= 0) return;
+      const idx = this.selectedExtraIds.indexOf(extra.variant_id);
+      if (idx === -1) this.selectedExtraIds.push(extra.variant_id);
+      else this.selectedExtraIds.splice(idx, 1);
+    },
+    goToContact() {
+      if (!this.selectedPlan) {
+        this.error = tr('errors.pick_plan');
+        return;
+      }
+      this.error = '';
+      this.view = 'contact';
+    },
+    backToPick() {
+      this.view = 'pick';
+    },
+    async confirmBooking() {
+      this.error = '';
+      if (!this.contact.name || !this.contact.email) {
+        this.error = tr('errors.name_email_required');
+        return;
+      }
+
+      this.submitting = true;
+      try {
+        const res = await fetch('/checkout/coworking/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            plan: this.selectedPlan,
+            extra_variant_ids: this.selectedExtraIds,
+            contact: this.contact
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || tr('errors.failed', { status: res.status }));
+
+        // Embedded mode — see tours.erb for full commentary and the hosted
+        // redirect alternative (window.location.href + getLastReturn()).
+        const session = Bolder.checkout.open({
+          checkoutUrl: data.checkout_url,
+          pollUrl: `/checkout/coworking/bookings/${data.booking_id}/status`
+        });
+        session.on('success', () => { this.view = 'done'; });
+      } catch (err) {
+        console.error(err);
+        this.error = err.message || tr('errors.generic');
+      } finally {
+        this.submitting = false;
+      }
+    },
+    startOver() {
+      this.selectedPlan = null;
+      this.selectedExtraIds = [];
+      this.contact = { name: '', email: '' };
+      this.error = '';
+      this.view = 'pick';
+    }
+  }
+}).mount('#app');
+</script>
+</body>
+</html>

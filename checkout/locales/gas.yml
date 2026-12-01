@@ -1,0 +1,158 @@
+en:
+  title: Order a gas refill
+  eyebrow: Liquefied gas
+  headline: Order your refill
+  subline: Pick your cylinder size and schedule delivery in a couple of clicks.
+  fine_print: Offers valid until October 30.
+  order_now: Order now
+  prev: Previous
+  next_aria: Next
+  close: Close
+  cylinders:
+    b5: 5 kg Cylinder
+    b15: 15 kg Cylinder
+    b45: 45 kg Cylinder
+    bgh: GH Tank
+    b5u: 5 kg Cylinder Ultra
+    b15u: 15 kg Cylinder Ultra
+    b45u: 45 kg Cylinder Ultra
+    bghu: GH Tank Ultra
+  step1:
+    title: How do you want to receive it?
+    unavailable: Not available yet
+    vol_note: Volume discount active — only available for one-time purchases.
+    quantity: Quantity
+    less: Less
+    more: More
+    add_more: "Add <strong>%{count}</strong> more and save <strong>%{pct}%</strong> per unit"
+    max_discount: "You got the maximum discount! <strong>%{pct}%</strong> per unit"
+    saves_per_delivery: "You save <strong>%{amount}</strong> per delivery vs. regular price"
+    total: Total
+    saves: "You save %{amount}"
+    next: Next
+  freq:
+    once:
+      label: "One-time purchase"
+      sub: "A single order, no renewal"
+    weekly:
+      label: "Every week"
+      sub: "Repeats automatically every 7 days"
+    monthly:
+      label: "Every month"
+      sub: "Repeats automatically every month"
+    bimonthly:
+      label: "Every 2 months"
+      sub: "Repeats automatically every 2 months"
+  step2:
+    title: Choose your billing day
+    note: Each renewal will be charged on this day of the month.
+    back: Back
+    next: Next
+  step3:
+    title: Your contact details
+    quantity: Quantity
+    frequency: Frequency
+    total: Total
+    name: Full name
+    name_placeholder: "E.g. Maria Perez"
+    email: Email address
+    email_placeholder: you@email.com
+    back: Back
+    confirm: Confirm order
+    creating: Creating order...
+  step4:
+    title: Order confirmed!
+    thanks: "Thanks, %{name}. We sent the details to %{email}."
+    product: Product
+    frequency: Frequency
+    total: Total per delivery
+    first_delivery: First delivery
+    done: Done
+  errors:
+    name: Enter your full name.
+    email: Enter a valid email address.
+    generic: Something went wrong. Please try again.
+    request: "Error %{status}"
+    unknown_cylinder: Unknown cylinder
+    unavailable: Product not available
+    name_email: Name and email are required
+    unknown_order: Unknown order
+es:
+  title: Pedir repuesto de gas licuado
+  eyebrow: Gas licuado
+  headline: Pide tu repuesto
+  subline: Elige el tamaño de tu balón y agenda la entrega en un par de clics.
+  fine_print: Ofertas válidas hasta el 30 de octubre.
+  order_now: Pedir ahora
+  prev: Anterior
+  next_aria: Siguiente
+  close: Cerrar
+  cylinders:
+    b5: Cilindro 5k.
+    b15: Cilindro 15k.
+    b45: Cilindro 45k.
+    bgh: Balón GH
+    b5u: Cilindro 5k. Ultra
+    b15u: Cilindro 15k. Ultra
+    b45u: Cilindro 45k. Ultra
+    bghu: Balón GH Ultra
+  step1:
+    title: ¿Cómo quieres recibirlo?
+    unavailable: No disponible aún
+    vol_note: Descuento por volumen activo — solo disponible para compra única.
+    quantity: Cantidad
+    less: Menos
+    more: Más
+    add_more: "Agrega <strong>%{count}</strong> más y ahorra <strong>%{pct}%</strong> por unidad"
+    max_discount: "¡Obtuviste el descuento máximo! <strong>%{pct}%</strong> por unidad"
+    saves_per_delivery: "Ahorras <strong>%{amount}</strong> por entrega vs. precio normal"
+    total: Total
+    saves: "Ahorras %{amount}"
+    next: Siguiente
+  freq:
+    once:
+      label: "Compra única"
+      sub: "Un solo pedido, sin renovación"
+    weekly:
+      label: "Cada semana"
+      sub: "Se repite automáticamente cada 7 días"
+    monthly:
+      label: "Cada mes"
+      sub: "Se repite automáticamente cada mes"
+    bimonthly:
+      label: "Cada 2 meses"
+      sub: "Se repite automáticamente cada 2 meses"
+  step2:
+    title: Elige el día de cobro
+    note: Cada renovación se cobrará este día del mes.
+    back: Atrás
+    next: Siguiente
+  step3:
+    title: Tus datos de contacto
+    quantity: Cantidad
+    frequency: Frecuencia
+    total: Total
+    name: Nombre completo
+    name_placeholder: "Ej: María Pérez"
+    email: Correo electrónico
+    email_placeholder: tu@correo.cl
+    back: Atrás
+    confirm: Confirmar pedido
+    creating: Creando pedido...
+  step4:
+    title: ¡Pedido confirmado!
+    thanks: "Gracias, %{name}. Enviamos los detalles a %{email}."
+    product: Producto
+    frequency: Frecuencia
+    total: Total por entrega
+    first_delivery: Primera entrega
+    done: Listo
+  errors:
+    name: Ingresa tu nombre completo.
+    email: Ingresa un correo electrónico válido.
+    generic: Ocurrió un error. Intenta nuevamente.
+    request: "Error %{status}"
+    unknown_cylinder: Cilindro desconocido
+    unavailable: Producto no disponible
+    name_email: Nombre y correo son obligatorios
+    unknown_order: Pedido desconocido

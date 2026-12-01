@@ -1,0 +1,144 @@
+en:
+  title: Andes Fiber — Pay your bill
+  all_scenarios: All scenarios
+  toggle_dark: Toggle dark mode
+  hero:
+    eyebrow: Andes Fiber · Account
+    title_a: Pay the bill.
+    title_b: Or upgrade the line.
+    sub: Look up an account, pay as-is, or switch fiber plans — a loyalty discount applies on its own when it qualifies.
+  per_mo: /mo
+  back: Back
+  lookup:
+    title: Find account
+    hint: Try 1001-AA, 1002-BB or 1003-CC.
+    account_number: Account number
+    button: Look up account
+    looking: Looking up…
+    enter_number: Enter an account number.
+    not_found: Account not found
+  account:
+    current_plan: "Current plan: %{plan}"
+    active: Active
+    balance_due: Balance due
+    faster_line: Faster line available
+    speed_offer: "%{ratio}× the speed for %{delta} more/mo"
+    tops_out: "%{plan} tops out around here —"
+    runs: "runs %{speed} Mbps."
+    loyalty_auto: Switch now and the 10% loyalty discount applies automatically at checkout.
+    upgrade_to: "Upgrade to %{plan}"
+    only_left: "Only %{count} left this cycle"
+    bundle_a: Bundle it with a plan switch for
+    bundle_b: — and it counts toward unlocking the loyalty discount too.
+    add_to_plan: Add to my plan
+    pay: "Pay %{amount}"
+    switch_instead: Switch plan instead
+  switch:
+    title: Switch plan
+    hint: This cycle's balance is still due, plus the new plan and any extras. A loyalty promo applies automatically when it qualifies.
+    sold_out: Sold out
+    left: "%{count} left"
+    promo_stamp: 10% loyalty — applies at checkout
+    continue: Continue
+    pick_plan: Pick a plan first.
+  contact:
+    title: Your details
+    hint: We just need a name and email to process this payment.
+    total: Total
+    total_before_promo: Total before promo
+    promo_stamp: 10% loyalty discount applies at checkout
+    full_name: Full name
+    name_placeholder: Jane Developer
+    email: Email address
+    confirm: Confirm payment
+    processing: Processing…
+    required: Name and email are required.
+    failed: "Payment failed: %{status}"
+    generic_error: Something went wrong creating your payment.
+  done:
+    title: Payment confirmed!
+    receipt: "A receipt is on its way to %{email}."
+    again: Look up another account
+  bill_item: "Utility bill -- account %{account}"
+  extras:
+    router-rental: Router rental
+    static-ip: Static IP address
+  errors:
+    no_account: No account found with that number
+    unknown_account: Unknown account
+    name_email: Name and email are required
+    unknown_plan: Unknown plan
+    unknown_action: Unknown action
+    unknown_booking: Unknown booking
+es:
+  title: Andes Fiber — Paga tu cuenta
+  all_scenarios: Todos los escenarios
+  toggle_dark: Cambiar modo oscuro
+  hero:
+    eyebrow: Andes Fiber · Cuenta
+    title_a: Paga la cuenta.
+    title_b: O mejora tu línea.
+    sub: Busca una cuenta, págala tal cual o cambia de plan de fibra — un descuento de fidelidad se aplica solo cuando corresponde.
+  per_mo: /mes
+  back: Volver
+  lookup:
+    title: Buscar cuenta
+    hint: Prueba con 1001-AA, 1002-BB o 1003-CC.
+    account_number: Número de cuenta
+    button: Buscar cuenta
+    looking: Buscando…
+    enter_number: Ingresa un número de cuenta.
+    not_found: Cuenta no encontrada
+  account:
+    current_plan: "Plan actual: %{plan}"
+    active: Activa
+    balance_due: Saldo a pagar
+    faster_line: Hay una línea más rápida disponible
+    speed_offer: "%{ratio}× la velocidad por %{delta} más al mes"
+    tops_out: "%{plan} llega hasta aquí —"
+    runs: "alcanza los %{speed} Mbps."
+    loyalty_auto: Cámbiate ahora y el 10% de descuento por fidelidad se aplica automáticamente al pagar.
+    upgrade_to: "Cambiar a %{plan}"
+    only_left: "Quedan solo %{count} este ciclo"
+    bundle_a: Súmalo a un cambio de plan por
+    bundle_b: — y además cuenta para activar el descuento por fidelidad.
+    add_to_plan: Agregar a mi plan
+    pay: "Pagar %{amount}"
+    switch_instead: Cambiar de plan
+  switch:
+    title: Cambiar de plan
+    hint: El saldo de este ciclo sigue pendiente, más el nuevo plan y los extras. Una promoción de fidelidad se aplica automáticamente cuando corresponde.
+    sold_out: Agotado
+    left: "%{count} disponibles"
+    promo_stamp: 10% de fidelidad — se aplica al pagar
+    continue: Continuar
+    pick_plan: Elige un plan primero.
+  contact:
+    title: Tus datos
+    hint: Solo necesitamos un nombre y un correo para procesar este pago.
+    total: Total
+    total_before_promo: Total antes de la promoción
+    promo_stamp: El 10% de descuento por fidelidad se aplica al pagar
+    full_name: Nombre completo
+    name_placeholder: Juana Pérez
+    email: Correo electrónico
+    confirm: Confirmar pago
+    processing: Procesando…
+    required: Nombre y correo son obligatorios.
+    failed: "El pago falló: %{status}"
+    generic_error: Algo salió mal al crear tu pago.
+  done:
+    title: ¡Pago confirmado!
+    receipt: "Te enviaremos el comprobante a %{email}."
+    again: Buscar otra cuenta
+  bill_item: "Cuenta de servicio -- cuenta %{account}"
+  extras:
+    router-rental: Arriendo de router
+    static-ip: Dirección IP fija
+  errors:
+    no_account: No se encontró una cuenta con ese número
+    unknown_account: Cuenta desconocida
+    name_email: Nombre y correo son obligatorios
+    unknown_plan: Plan desconocido
+    unknown_action: Acción desconocida
+    unknown_booking: Reserva desconocida

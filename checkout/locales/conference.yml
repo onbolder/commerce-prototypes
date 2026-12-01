@@ -1,0 +1,170 @@
+en:
+  title: DevConf 2026 — Get your pass
+  all_scenarios: All scenarios
+  toggle_theme: Toggle dark mode
+  hero:
+    eyebrow: DevConf · 2026
+    title: Get your pass
+    sub: Real stock-tracked passes and extras — sell out a tier and the API says so.
+  steps: [Passes, Add-ons, Attendees, Summary]
+  step1:
+    title: Choose your pass
+    sub: Mix any combination. Adjust quantities below.
+    pass_tag: "%{label} pass"
+    per_pass: " / pass"
+    sold_out: Sold out
+    left: "%{n} left"
+    quantity: Quantity
+    decrease: Decrease
+    increase: Increase
+  step2:
+    title: Add-ons
+    sub: Optional. Applied once per order, not per attendee.
+    sold_out: Sold out
+    only_left: Only %{n} left
+  step3:
+    title: Attendee details
+    sub: We'll email each attendee their individual ticket and QR.
+    attendee_one: "%{n} attendee"
+    attendee_other: "%{n} attendees"
+    each: "%{price} each"
+    full_name: Full name
+    name_placeholder: e.g. Jane Developer
+    email: Email address
+    email_placeholder: jane@example.com
+  step4:
+    title: Review & confirm
+    sub: Check your order details below before proceeding.
+    order_summary: Order summary
+    ticket_one: ticket
+    ticket_other: tickets
+    each: "%{price} each"
+    total: Total
+  nav:
+    back: Back
+    continue: Continue
+    creating: Creating your booking…
+    confirm: "Confirm purchase · %{total}"
+  done:
+    title: Booking confirmed!
+    sent: Tickets and confirmation sent to %{email}.
+    again: Book more tickets
+  errors:
+    generic: Something went wrong creating your booking.
+    failed: "Booking failed: %{status}"
+    no_passes: Pick at least one pass
+    unknown_pass: Unknown pass type
+    min_units: "%{label} quantity must be at least 1"
+    attendee_count_one: "%{label} needs %{units} attendee, got %{got}"
+    attendee_count_other: "%{label} needs %{units} attendees, got %{got}"
+    attendee_required: Every attendee needs a name and email
+    unknown_booking: Unknown booking
+    api_unreachable: "Could not reach Bolder's API: %{message}"
+  tiers:
+    cf-general:
+      label: General
+      desc: Full access to talks and the expo floor.
+      perks: [All keynote & track talks, Expo floor access, Lunch included each day]
+    cf-vip:
+      label: VIP
+      badge: Most popular
+      desc: Closer seats and a few extra perks.
+      perks: [Everything in General, Reserved front-row seating, Speaker meet & greet, Conference tote bag]
+    cf-sponsor:
+      label: Sponsor
+      desc: The full sponsor experience.
+      perks: [Everything in VIP, Logo on event signage, Dedicated booth slot, Dinner with the speakers]
+  extras:
+    workshop-seat:
+      title: Hands-on workshop seat
+      desc: Hands-on session, limited seats.
+    conference-dinner:
+      title: Speaker dinner
+      desc: An evening with the speakers.
+    conference-tshirt:
+      title: Conference t-shirt
+      desc: Soft cotton, true to size.
+es:
+  title: DevConf 2026 — Consigue tu pase
+  all_scenarios: Todos los escenarios
+  toggle_theme: Cambiar modo oscuro
+  hero:
+    eyebrow: DevConf · 2026
+    title: Consigue tu pase
+    sub: Pases y extras con stock real; si se agota un nivel, la API te lo dice.
+  steps: [Pases, Extras, Asistentes, Resumen]
+  step1:
+    title: Elige tu pase
+    sub: Combina como quieras. Ajusta las cantidades abajo.
+    pass_tag: "Pase %{label}"
+    per_pass: " / pase"
+    sold_out: Agotado
+    left: "%{n} disponibles"
+    quantity: Cantidad
+    decrease: Disminuir
+    increase: Aumentar
+  step2:
+    title: Extras
+    sub: Opcionales. Se aplican una vez por pedido, no por asistente.
+    sold_out: Agotado
+    only_left: Quedan solo %{n}
+  step3:
+    title: Datos de los asistentes
+    sub: Enviaremos a cada asistente su entrada individual con código QR.
+    attendee_one: "%{n} asistente"
+    attendee_other: "%{n} asistentes"
+    each: "%{price} c/u"
+    full_name: Nombre completo
+    name_placeholder: "ej. Juana Desarrolladora"
+    email: Correo electrónico
+    email_placeholder: juana@ejemplo.com
+  step4:
+    title: Revisa y confirma
+    sub: Revisa el detalle de tu pedido antes de continuar.
+    order_summary: Resumen del pedido
+    ticket_one: entrada
+    ticket_other: entradas
+    each: "%{price} c/u"
+    total: Total
+  nav:
+    back: Atrás
+    continue: Continuar
+    creating: Creando tu reserva…
+    confirm: "Confirmar compra · %{total}"
+  done:
+    title: "¡Reserva confirmada!"
+    sent: Las entradas y la confirmación se enviaron a %{email}.
+    again: Reservar más entradas
+  errors:
+    generic: Algo salió mal al crear tu reserva.
+    failed: "La reserva falló: %{status}"
+    no_passes: Elige al menos un pase
+    unknown_pass: Tipo de pase desconocido
+    min_units: "La cantidad de %{label} debe ser al menos 1"
+    attendee_count_one: "%{label} requiere %{units} asistente, se recibieron %{got}"
+    attendee_count_other: "%{label} requiere %{units} asistentes, se recibieron %{got}"
+    attendee_required: Cada asistente necesita nombre y correo electrónico
+    unknown_booking: Reserva desconocida
+    api_unreachable: "No se pudo conectar con la API de Bolder: %{message}"
+  tiers:
+    cf-general:
+      desc: Acceso completo a las charlas y a la zona de exhibición.
+      perks: [Todas las keynotes y charlas de los tracks, Acceso a la zona de exhibición, Almuerzo incluido cada día]
+    cf-vip:
+      badge: Más popular
+      desc: Mejores asientos y algunos beneficios extra.
+      perks: [Todo lo del pase General, Asientos reservados en primera fila, Encuentro con los expositores, Bolso de la conferencia]
+    cf-sponsor:
+      label: Auspiciador
+      desc: La experiencia completa de auspiciador.
+      perks: [Todo lo del pase VIP, Logo en la señalética del evento, Espacio de stand dedicado, Cena con los expositores]
+  extras:
+    workshop-seat:
+      title: Cupo en taller práctico
+      desc: Sesión práctica con cupos limitados.
+    conference-dinner:
+      title: Cena con expositores
+      desc: Una velada con los expositores.
+    conference-tshirt:
+      title: Polera de la conferencia
+      desc: Algodón suave, talla fiel.

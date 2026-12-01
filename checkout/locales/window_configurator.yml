@@ -1,0 +1,230 @@
+en:
+  page:
+    title: "Custom windows - Quote"
+    success_title: "Quote received"
+    success_default: "Thanks for your request. We will be in touch soon."
+    back_home: "Back to start"
+    error_default: "Something went wrong."
+  errors:
+    unknown_path: "Unknown path"
+    contact_required: "Name and email are required"
+  order:
+    deposit: "Custom window - 50% deposit"
+    quote: "Custom window - Quote"
+  labels:
+    back: "Back"
+    continueLabel: "Continue"
+    confirm: "Request quote"
+    selectPlaceholder: "Choose an option"
+    stepProgress: "Step {current} of {total}"
+    booleanTrue: "Yes"
+    booleanFalse: "No"
+    totalLabel: "Estimated total"
+    discountLabel: "Discount"
+    includesTitle: "Includes:"
+    startOver: "New quote"
+    confirmedTitle: "Quote sent"
+    returnLabel: "Back to start"
+  config:
+    title: "Window quote"
+    base_label: "Frame"
+  factors:
+    frame: "Frame"
+    glass: "Glass"
+    layout: "Panes"
+    opening: "Opening"
+    color: "Color"
+    installation: "Installation"
+  layouts:
+    single: "Single pane"
+    double: "Two panes"
+    triple: "Three panes"
+  openings:
+    fixed: "Fixed (does not open)"
+    tilt-turn: "Tilt-turn"
+    sliding: "Sliding"
+  materials:
+    pvc: "PVC"
+    aluminum: "Aluminum"
+    wood: "Wood"
+  glass:
+    simple: "Single glazing"
+    dv: "Double glazing"
+    tv: "Triple glazing"
+  colors:
+    white: "White (standard)"
+    black: "Black"
+    wood_fin: "Wood finish"
+    custom: "Custom RAL color"
+  installation:
+    none: "Frame only (no installation)"
+    basic: "Basic installation"
+    premium: "Installation + sealing and finishing"
+  steps:
+    dimensions:
+      title: "Dimensions"
+      description: "How big is the window?"
+      width: "Width"
+      height: "Height"
+    panels:
+      title: "Panes and opening"
+      description: "How many panes, and how does it open?"
+      layout: "Number of panes"
+      opening: "Opening system"
+    materials:
+      title: "Materials"
+      description: "Choose the frame and the glass type"
+      material: "Frame material"
+      glass: "Glass type"
+    finish:
+      title: "Finish"
+      description: "Color and final details"
+      color: "Frame color"
+      installation: "Installation"
+    summary:
+      title: "Summary"
+      description: "Review your quote"
+      name: "Full name"
+      name_placeholder: "Your name"
+      email: "Email address"
+      email_placeholder: "you@email.com"
+      rows_label: "Order details"
+      rows:
+        width: "Width"
+        height: "Height"
+        layout: "Panes"
+        opening: "Opening"
+        material: "Material"
+        glass: "Glass"
+        color: "Color"
+        installation: "Installation"
+    payment:
+      title: "Payment"
+      description: "How would you like to proceed?"
+      price_title: "Estimated total"
+      includes: ["Made-to-measure frame", "Selected glass", "Color finish", "1-year warranty"]
+      paths_label: "How would you like to proceed?"
+      paths:
+        quote:
+          label: "Request a formal quote"
+          description: "A representative will contact you to confirm the details and arrange installation."
+          result: "Your quote was sent. A representative will contact you within 24 hours."
+        deposit:
+          label: "Reserve with a deposit (50%)"
+          description: "Reserve your window with 50% of the price. The balance is paid before installation."
+          result: "Deposit of {{price}} received. We will coordinate the installation with you."
+es:
+  page:
+    title: "Ventanas a medida — Cotizador"
+    success_title: "Cotización recibida"
+    success_default: "Gracias por tu solicitud. Nos pondremos en contacto contigo pronto."
+    back_home: "Volver al inicio"
+    error_default: "Algo salió mal."
+  errors:
+    unknown_path: "Opción desconocida"
+    contact_required: "Nombre y correo son obligatorios"
+  order:
+    deposit: "Ventana a medida — Anticipo 50%"
+    quote: "Ventana a medida — Cotización"
+  labels:
+    back: "Atrás"
+    continueLabel: "Continuar"
+    confirm: "Solicitar cotización"
+    selectPlaceholder: "Elige una opción"
+    stepProgress: "Paso {current} de {total}"
+    booleanTrue: "Sí"
+    booleanFalse: "No"
+    totalLabel: "Total estimado"
+    discountLabel: "Descuento"
+    includesTitle: "Incluye:"
+    startOver: "Nueva cotización"
+    confirmedTitle: "Cotización enviada"
+    returnLabel: "Volver al inicio"
+  config:
+    title: "Cotizador de ventanas"
+    base_label: "Marco"
+  factors:
+    frame: "Marco"
+    glass: "Vidrio"
+    layout: "Paneles"
+    opening: "Apertura"
+    color: "Color"
+    installation: "Instalación"
+  layouts:
+    single: "Un paño"
+    double: "Dos paños"
+    triple: "Tres paños"
+  openings:
+    fixed: "Fija (no abre)"
+    tilt-turn: "Oscilobatiente"
+    sliding: "Corredera"
+  materials:
+    pvc: "PVC"
+    aluminum: "Aluminio"
+    wood: "Madera"
+  glass:
+    simple: "Simple"
+    dv: "Doble vidriado"
+    tv: "Triple vidriado"
+  colors:
+    white: "Blanco (estándar)"
+    black: "Negro"
+    wood_fin: "Terminación madera"
+    custom: "Color RAL a pedido"
+  installation:
+    none: "Solo el marco (sin instalación)"
+    basic: "Instalación básica"
+    premium: "Instalación + sellado y termina"
+  steps:
+    dimensions:
+      title: "Dimensiones"
+      description: "¿Cuál es el tamaño de la ventana?"
+      width: "Ancho"
+      height: "Alto"
+    panels:
+      title: "Paneles y apertura"
+      description: "¿Cuántos paños y cómo se abre?"
+      layout: "Cantidad de paños"
+      opening: "Sistema de apertura"
+    materials:
+      title: "Materiales"
+      description: "Elige el marco y el tipo de vidrio"
+      material: "Material del marco"
+      glass: "Tipo de vidrio"
+    finish:
+      title: "Terminación"
+      description: "Color y detalles finales"
+      color: "Color del marco"
+      installation: "Instalación"
+    summary:
+      title: "Resumen"
+      description: "Revisa tu cotización"
+      name: "Nombre completo"
+      name_placeholder: "Tu nombre"
+      email: "Correo electrónico"
+      email_placeholder: "tu@email.com"
+      rows_label: "Detalle del pedido"
+      rows:
+        width: "Ancho"
+        height: "Alto"
+        layout: "Paneles"
+        opening: "Apertura"
+        material: "Material"
+        glass: "Vidrio"
+        color: "Color"
+        installation: "Instalación"
+    payment:
+      title: "Pago"
+      description: "¿Cómo quieres avanzar?"
+      price_title: "Total estimado"
+      includes: ["Marco a medida", "Vidrio seleccionado", "Terminación a color", "Garantía 1 año"]
+      paths_label: "¿Cómo quieres avanzar?"
+      paths:
+        quote:
+          label: "Solicitar cotización formal"
+          description: "Un ejecutivo te contactará para confirmar los detalles y coordinar la instalación."
+          result: "Tu cotización fue enviada. Un ejecutivo te contactará en 24 horas."
+        deposit:
+          label: "Reservar con anticipo (50%)"
+          description: "Reserva tu ventana con el 50% del valor. El saldo se paga antes de la instalación."
+          result: "Anticipo de {{price}} recibido. Coordinaremos la instalación contigo."
