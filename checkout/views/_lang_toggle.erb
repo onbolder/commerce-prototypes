@@ -12,7 +12,7 @@
 </style>
 <nav class="lang-toggle" aria-label="Language">
   <% src = request.path.split('/').last %>
-  <% if defined?(SourcePublisher) && SourcePublisher.demo?(src) %><a href="/source/<%= src %>" title="View source" rel="nofollow">&lt;/&gt;</a><% end %>
+  <% if defined?(SourcePublisher) && SourcePublisher.demo?(src) %><a href="/prototypes/<%= src %>" target="_top" title="View source" rel="nofollow">&lt;/&gt;</a><% end %>
   <% CheckoutI18n::LANGS.each do |code| %>
     <a href="<%= lang_url(code) %>" hreflang="<%= code %>" class="<%= 'active' if code == lang %>"><%= code.upcase %></a>
   <% end %>
