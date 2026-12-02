@@ -1,10 +1,10 @@
 en:
-  title: SuperIndex Tours — Book a trip
+  title: Wayfarer — Book a trip
   all_scenarios: All scenarios
   toggle_theme: Toggle dark mode
   hero:
-    eyebrow: SuperIndex · Field Dossier
-    title_line1: Four routes across Chile.
+    eyebrow: Wayfarer · Field Dossier
+    title_line1: Six continents.
     title_line2: One booking.
     sub: No catalog, no inventory — just a destination, a price, and a real order. The boring baseline every other demo here contrasts with.
   list:
@@ -35,22 +35,28 @@ en:
     patagonia:
       title: Patagonia Trek
       desc: 5 days hiking through Torres del Paine.
-    atacama:
-      title: Atacama Stargazing
-      desc: 3 nights under the clearest skies on Earth.
-    chiloe:
-      title: Chiloé Islands
-      desc: Coastal villages, palafitos and seafood.
-    wine:
-      title: Colchagua Wine Tour
-      desc: A full day across three wineries.
+    banff:
+      title: Canadian Rockies
+      desc: Turquoise lakes and glacier trails around Banff.
+    amalfi:
+      title: Amalfi Coast
+      desc: Cliffside villages, lemon groves and sea-view dinners.
+    serengeti:
+      title: Serengeti Safari
+      desc: 6 days following the great migration.
+    kyoto:
+      title: Kyoto Temples
+      desc: Temples, tea houses and bamboo groves.
+    queenstown:
+      title: Queenstown Fjords
+      desc: Milford Sound cruises and alpine lake adventures.
 es:
-  title: SuperIndex Tours — Reserva un viaje
+  title: Wayfarer — Reserva un viaje
   all_scenarios: Todos los escenarios
   toggle_theme: Cambiar modo oscuro
   hero:
-    eyebrow: SuperIndex · Dossier de campo
-    title_line1: Cuatro rutas por Chile.
+    eyebrow: Wayfarer · Dossier de campo
+    title_line1: Seis continentes.
     title_line2: Una sola reserva.
     sub: "Sin catálogo ni inventario: solo un destino, un precio y una orden real. La base simple con la que se contrasta cada otra demo."
   list:
@@ -81,12 +87,18 @@ es:
     patagonia:
       title: Trekking en la Patagonia
       desc: 5 días de caminata por Torres del Paine.
-    atacama:
-      title: Astronomía en Atacama
-      desc: 3 noches bajo los cielos más limpios del planeta.
-    chiloe:
-      title: Islas de Chiloé
-      desc: Pueblos costeros, palafitos y mariscos.
-    wine:
-      title: Tour de vinos en Colchagua
-      desc: Un día completo recorriendo tres viñas.
+    banff:
+      title: Rocosas canadienses
+      desc: Lagos turquesa y senderos de glaciar en Banff.
+    amalfi:
+      title: Costa Amalfitana
+      desc: Pueblos en los acantilados, limoneros y cenas frente al mar.
+    serengeti:
+      title: Safari en el Serengeti
+      desc: 6 días siguiendo la gran migración.
+    kyoto:
+      title: Templos de Kioto
+      desc: Templos, casas de té y bosques de bambú.
+    queenstown:
+      title: Fiordos de Queenstown
+      desc: Cruceros por Milford Sound y aventuras en lagos alpinos.

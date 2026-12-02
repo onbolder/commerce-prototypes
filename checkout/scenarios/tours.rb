@@ -6,10 +6,12 @@
 # contrast with.
 # Titles/descriptions live in locales/tours.yml (items.<id>).
 TOURS = [
-  { id: 'patagonia', emoji: '🏔️', price: 480_000 },
-  { id: 'atacama',   emoji: '🌌', price: 320_000 },
-  { id: 'chiloe',    emoji: '🛶', price: 250_000 },
-  { id: 'wine',      emoji: '🍷', price: 95_000 }
+  { id: 'patagonia', price: 480_000 },
+  { id: 'banff',     price: 520_000 },
+  { id: 'amalfi',    price: 640_000 },
+  { id: 'serengeti', price: 890_000 },
+  { id: 'kyoto',     price: 710_000 },
+  { id: 'queenstown', price: 760_000 }
 ].freeze
 
 # In-memory store for this demo. A real backend would persist this; Bolder

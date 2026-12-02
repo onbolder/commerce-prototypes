@@ -1,6 +1,6 @@
 en:
   page:
-    title: "Custom windows - Quote"
+    title: "Panorama - Quote"
     success_title: "Quote received"
     success_default: "Thanks for your request. We will be in touch soon."
     back_home: "Back to start"
@@ -115,7 +115,7 @@ en:
           result: "Deposit of {{price}} received. We will coordinate the installation with you."
 es:
   page:
-    title: "Ventanas a medida — Cotizador"
+    title: "Panorama — Cotizador"
     success_title: "Cotización recibida"
     success_default: "Gracias por tu solicitud. Nos pondremos en contacto contigo pronto."
     back_home: "Volver al inicio"

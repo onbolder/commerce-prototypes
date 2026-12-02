@@ -1,6 +1,6 @@
 # Bolder checkout demos
 
-Reference integrations for Bolder's headless checkout API
+Reference integrations for Bolder's headless checkout API: Wayfarer, DevConf 2026, Nomad Desk, Groundlink, Gas Refill, Panorama.
 
 Live: https://prototypes.onbolder.com
 
