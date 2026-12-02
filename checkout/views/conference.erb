@@ -620,7 +620,8 @@ const tr = (path, vars = {}) => {
   for (const k in vars) s = s.split('%{' + k + '}').join(vars[k]);
   return s;
 };
-const fmt = (clp) => '$' + clp.toLocaleString(NUMBER_LOCALE);
+<%= money_js %>
+const fmt = fmtMoney;
 
 // Real catalog data (price/stock/variant_id) comes from Bolder via the
 // server. This is just presentational copy layered on top, keyed by the

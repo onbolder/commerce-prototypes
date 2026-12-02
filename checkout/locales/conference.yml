@@ -1,9 +1,9 @@
 en:
-  title: DevConf 2026 — Get your pass
+  title: DevConf 2027 — Get your pass
   all_scenarios: All scenarios
   toggle_theme: Toggle dark mode
   hero:
-    eyebrow: DevConf · 2026
+    eyebrow: DevConf · 2027
     title: Get your pass
     sub: Real stock-tracked passes and extras — sell out a tier and the API says so.
   steps: [Passes, Add-ons, Attendees, Summary]
@@ -85,11 +85,11 @@ en:
       title: Conference t-shirt
       desc: Soft cotton, true to size.
 es:
-  title: DevConf 2026 — Consigue tu pase
+  title: DevConf 2027 — Consigue tu pase
   all_scenarios: Todos los escenarios
   toggle_theme: Cambiar modo oscuro
   hero:
-    eyebrow: DevConf · 2026
+    eyebrow: DevConf · 2027
     title: Consigue tu pase
     sub: Pases y extras con stock real; si se agota un nivel, la API te lo dice.
   steps: [Pases, Extras, Asistentes, Resumen]

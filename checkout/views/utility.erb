@@ -535,7 +535,8 @@ const t = (path, vars = {}) => {
   return s.replace(/%\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : ''));
 };
 
-const fmt = (clp) => '$' + clp.toLocaleString(NUMBER_LOCALE);
+<%= money_js %>
+const fmt = fmtMoney;
 
 // Mirrors scenarios/utility.rb's SWITCH10 promo price_range_from/to — this
 // is a client-side preview only (whether the stamp shows); the actual

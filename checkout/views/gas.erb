@@ -878,6 +878,7 @@ const CYLINDERS = <%= cylinders.to_json %>;
 const VOLUME_TIERS = <%= volume_tiers.to_json %>;
 const I18N = <%= i18n_tree('gas').to_json %>;
 const NUMBER_LOCALE = '<%= number_locale %>';
+<%= money_js %>
 
 // t('a.b', { var }) -> string from the server-provided tree.
 const t = (path, vars = {}) => {
@@ -1048,7 +1049,7 @@ createApp({
     }
 
     function formatPrice(n){
-      return '$' + n.toLocaleString(NUMBER_LOCALE);
+      return fmtMoney(n);
     }
 
     const deliveryWindow = (() => {

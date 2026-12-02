@@ -10,6 +10,9 @@ module CheckoutI18n
   DEFAULT_LANG = 'en'.freeze
   LOCALE_DIR = File.join(__dir__, 'locales').freeze
   NUMBER_LOCALES = { 'en' => 'en-US', 'es' => 'es-CL' }.freeze
+  # Display-only: catalogs and orders stay in CLP (the shop currency); English
+  # shows USD at this fixed rate, Spanish shows CLP.
+  CLP_PER_USD = 1000
 
   @files = {}
 
@@ -71,6 +74,13 @@ module CheckoutI18n
     # BCP-47 tag for Intl.NumberFormat / toLocaleString.
     def number_locale
       CheckoutI18n::NUMBER_LOCALES[lang]
+    end
+
+    # JS defining `fmtMoney(clp)`: USD in English, CLP in Spanish.
+    def money_js
+      usd = lang == 'en'
+      opts = { style: 'currency', currency: usd ? 'USD' : 'CLP', minimumFractionDigits: 0, maximumFractionDigits: usd ? 2 : 0 }
+      "const fmtMoney = (clp) => new Intl.NumberFormat(#{number_locale.to_json}, #{opts.to_json}).format(clp / #{usd ? CheckoutI18n::CLP_PER_USD : 1});"
     end
 
     # Current URL with ?lang= swapped, other params kept.

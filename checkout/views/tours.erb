@@ -371,7 +371,8 @@ const tr = (path, vars = {}) => {
   for (const k in vars) s = s.split('%{' + k + '}').join(vars[k]);
   return s;
 };
-const fmt = (clp) => '$' + clp.toLocaleString(NUMBER_LOCALE);
+<%= money_js %>
+const fmt = fmtMoney;
 
 // Presentational-only flavor (icon + a rough coordinate tag for the
 // field-dossier styling) layered on top of the server's tour list, keyed
