@@ -1,6 +1,6 @@
 # Bolder checkout demos
 
-Reference integrations for Bolder's headless checkout API: SuperIndex Tours, DevConf 2026, Nomad Desk, Andes Fiber, LPG Gas, Window Configurator.
+Reference integrations for Bolder's headless checkout API
 
 Live: https://prototypes.onbolder.com
 
